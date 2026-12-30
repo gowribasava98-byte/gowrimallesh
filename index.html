@@ -1,1402 +1,1202 @@
 ```html
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ulligaddala Gowri Mallesh | SAP HEC & SUSE Linux System Administrator</title>
+    <title>Ulligaddala Gowri Mallesh | System Administrator Portfolio</title>
+    <meta name="description" content="Personal portfolio of Ulligaddala Gowri Mallesh, System Administrator with 4 years of experience in SAP HANA Enterprise Cloud (HEC) and SUSE Linux Enterprise Server (SLES).">
+
+    <!-- Google Fonts with clean system sans-serif fallbacks -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
         /* =====================================================================
-           DESIGN TOKENS & DUAL DESIGNER THEMES
+           DESIGN TOKENS & LIGHT / DARK THEME
         ===================================================================== */
         :root {
-            --font-display: 'Space Grotesk', system-ui, sans-serif;
-            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+            --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-            --bg-base: #050814;
-            --bg-surface: rgba(13, 19, 36, 0.72);
-            --bg-surface-solid: #0d1324;
-            --bg-elevated: rgba(22, 31, 56, 0.85);
-            --bg-glass: rgba(8, 12, 26, 0.76);
-
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-
-            --border-hairline: rgba(148, 163, 184, 0.14);
-            --border-strong: rgba(148, 163, 184, 0.28);
-
-            --indigo: #6366f1;
-            --cyan: #06b6d4;
-            --emerald: #10b981;
-            --amber: #f59e0b;
-            --rose: #f43f5e;
-
-            --glow-indigo: rgba(99, 102, 241, 0.18);
-            --glow-cyan: rgba(6, 182, 212, 0.18);
-            --glow-emerald: rgba(16, 185, 129, 0.18);
-            --glow-amber: rgba(245, 158, 11, 0.18);
-            --glow-rose: rgba(244, 63, 94, 0.18);
-
-            --spotlight-color: rgba(6, 182, 212, 0.14);
-            --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
-            --radius-sm: 10px;
-            --radius-md: 16px;
-            --radius-lg: 22px;
-            --radius-xl: 28px;
-        }
-
-        [data-theme="light"] {
-            --bg-base: #f8fafc;
-            --bg-surface: rgba(255, 255, 255, 0.86);
-            --bg-surface-solid: #ffffff;
-            --bg-elevated: #f1f5f9;
-            --bg-glass: rgba(255, 255, 255, 0.82);
+            --bg-page: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --bg-header: rgba(255, 255, 255, 0.88);
 
             --text-primary: #0f172a;
             --text-secondary: #475569;
             --text-muted: #64748b;
 
-            --border-hairline: rgba(15, 23, 42, 0.09);
-            --border-strong: rgba(15, 23, 42, 0.18);
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: #eff6ff;
+            --teal: #0d9488;
+            --teal-soft: #f0fdfa;
 
-            --indigo: #4f46e5;
-            --cyan: #0891b2;
-            --emerald: #059669;
-            --amber: #d97706;
-            --rose: #e11d48;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
 
-            --glow-indigo: rgba(79, 70, 229, 0.11);
-            --glow-cyan: rgba(8, 145, 178, 0.12);
-            --glow-emerald: rgba(5, 150, 105, 0.12);
-            --glow-amber: rgba(217, 119, 6, 0.12);
-            --glow-rose: rgba(225, 29, 72, 0.12);
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 28px -10px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 45px -16px rgba(15, 23, 42, 0.12);
 
-            --spotlight-color: rgba(79, 70, 229, 0.09);
-            --shadow-card: 0 20px 45px -20px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --max-width: 1120px;
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0b1120;
+            --bg-surface: #111827;
+            --bg-subtle: #1e293b;
+            --bg-header: rgba(11, 17, 32, 0.88);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --accent: #60a5fa;
+            --accent-hover: #93c5fd;
+            --accent-soft: rgba(96, 165, 250, 0.12);
+            --teal: #2dd4bf;
+            --teal-soft: rgba(45, 212, 191, 0.12);
+
+            --border: #1e293b;
+            --border-strong: #334155;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 24px 50px -16px rgba(0, 0, 0, 0.6);
         }
 
         /* =====================================================================
-           BASE RESET & AMBIENT AURORA + CONSTELLATION BACKGROUND
+           BASE RESET & TYPOGRAPHY
         ===================================================================== */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; font-size: 16px; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
 
         body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-base);
+            font-family: var(--font-body);
+            background-color: var(--bg-page);
             color: var(--text-primary);
-            line-height: 1.6;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease, color 0.25s ease;
             overflow-x: hidden;
-            transition: background-color 0.35s ease, color 0.35s ease;
-            position: relative;
         }
 
-        /* Ambient Aurora Mesh */
-        .aurora-bg {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .aurora-blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(110px);
-            opacity: 0.42;
-            transition: opacity 0.4s ease;
-        }
-        [data-theme="light"] .aurora-blob { opacity: 0.22; }
-        .blob-1 { width: 520px; height: 520px; top: -140px; left: -120px; background: var(--indigo); animation: floatBlob 18s ease-in-out infinite alternate; }
-        .blob-2 { width: 460px; height: 460px; top: 18%; right: -140px; background: var(--cyan); animation: floatBlob 22s ease-in-out infinite alternate-reverse; }
-        .blob-3 { width: 420px; height: 420px; bottom: -120px; left: 32%; background: var(--emerald); animation: floatBlob 25s ease-in-out infinite alternate; }
-
-        @keyframes floatBlob {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, 30px) scale(1.08); }
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        /* Interactive 60fps Constellation Canvas */
-        #constellation-canvas {
-            position: fixed;
-            inset: 0;
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .container {
             width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.25rem;
         }
 
-        /* Top Gradient Scroll Progress Bar */
+        .display {
+            font-family: var(--font-display);
+        }
+
+        /* Scroll Progress Bar */
         #scroll-progress {
             position: fixed;
             top: 0;
             left: 0;
             height: 3px;
             width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--teal));
             z-index: 100;
-            background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--emerald));
             transition: width 0.08s linear;
         }
 
-        a { color: inherit; text-decoration: none; }
-        button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-        input, textarea { font-family: inherit; }
-
-        .container {
-            width: 100%;
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 0 1.25rem;
-        }
-
-        .mono { font-family: var(--font-mono); }
-        .display { font-family: var(--font-display); }
-
         /* =====================================================================
-           SPOTLIGHT & 3D TILT CARD SYSTEM
+           STICKY GLASSMORPHIC HEADER
         ===================================================================== */
-        .spotlight-card {
-            position: relative;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-lg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: var(--shadow-card);
-            overflow: hidden;
-            transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
-            transform-style: preserve-3d;
-        }
-
-        .spotlight-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(480px circle at var(--mx, -300px) var(--my, -300px), var(--spotlight-color), transparent 65%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .spotlight-card:hover::before { opacity: 1; }
-        .spotlight-card:hover { border-color: var(--border-strong); }
-        .spotlight-card > * { position: relative; z-index: 1; }
-
-        /* Scroll Reveal Choreography */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* =====================================================================
-           FLOATING GLASS PILL NAVBAR
-        ===================================================================== */
-        .nav-wrap {
+        .site-header {
             position: sticky;
-            top: 0.9rem;
+            top: 0;
             z-index: 60;
-            padding: 0 1rem;
-            pointer-events: none;
+            background: var(--bg-header);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
-        .navbar-pill {
-            pointer-events: auto;
-            max-width: 1180px;
-            margin: 0 auto;
-            height: 60px;
-            padding: 0 0.85rem;
-            border-radius: 999px;
-            background: var(--bg-glass);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid var(--border-strong);
-            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.35);
+        .header-inner {
+            height: 68px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
+            gap: 1rem;
         }
 
         .brand {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.65rem;
-            padding-left: 0.2rem;
+            gap: 0.7rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
             flex-shrink: 0;
         }
 
-        .brand-badge {
-            width: 36px;
-            height: 36px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, var(--indigo), var(--cyan), var(--emerald));
-            display: flex;
+        .brand-monogram {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--teal));
+            color: #ffffff;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 0.88rem;
-            color: #fff;
-            box-shadow: 0 4px 14px var(--glow-cyan);
-        }
-
-        .brand-label {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.1;
-        }
-
-        .brand-name {
-            font-family: var(--font-display);
-            font-weight: 700;
             font-size: 0.9rem;
-        }
-
-        .brand-role {
-            font-family: var(--font-mono);
-            font-size: 0.66rem;
-            color: var(--cyan);
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 0.2rem;
+            gap: 0.25rem;
         }
 
         .nav-link {
-            padding: 0.42rem 0.82rem;
+            padding: 0.45rem 0.85rem;
             border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
+            font-size: 0.88rem;
+            font-weight: 500;
             color: var(--text-secondary);
-            transition: all 0.2s ease;
+            transition: color 0.2s ease, background-color 0.2s ease;
         }
 
-        .nav-link:hover { color: var(--text-primary); }
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-subtle);
+        }
+
         .nav-link.active {
-            background: var(--glow-cyan);
-            color: var(--cyan);
+            color: var(--accent);
+            background: var(--accent-soft);
+            font-weight: 600;
         }
 
-        .nav-actions {
+        .header-actions {
             display: flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.5rem;
+            flex-shrink: 0;
         }
 
-        .nav-btn {
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-primary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.35rem;
-            height: 36px;
-            padding: 0 0.72rem;
-            border-radius: 999px;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-hairline);
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            transition: all 0.2s ease;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
         }
 
-        .nav-btn:hover {
-            border-color: var(--cyan);
-            color: var(--cyan);
+        .icon-btn:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-subtle);
             transform: translateY(-1px);
         }
 
-        .nav-btn-icon { width: 36px; padding: 0; }
-
-        .kbd {
-            font-family: var(--font-mono);
-            font-size: 0.66rem;
-            padding: 0.1rem 0.35rem;
-            border-radius: 5px;
-            background: var(--bg-base);
-            border: 1px solid var(--border-strong);
-            color: var(--text-secondary);
+        .btn-outline-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            height: 38px;
+            padding: 0 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
         }
 
-        .mobile-menu-btn { display: none; }
+        .btn-outline-sm:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
 
-        .mobile-nav-panel {
+        .hamburger {
             display: none;
-            pointer-events: auto;
-            max-width: 1180px;
-            margin: 0.5rem auto 0;
-            padding: 0.85rem;
-            border-radius: var(--radius-lg);
-            background: var(--bg-surface-solid);
-            border: 1px solid var(--border-strong);
-            box-shadow: var(--shadow-card);
-            flex-direction: column;
-            gap: 0.35rem;
         }
-        .mobile-nav-panel.open { display: flex; }
+
+        /* Mobile Navigation Drawer */
+        .mobile-drawer {
+            display: none;
+            border-top: 1px solid var(--border);
+            background: var(--bg-surface);
+            padding: 0.75rem 1.25rem 1.25rem;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer .nav-link {
+            border-radius: 10px;
+            padding: 0.65rem 0.9rem;
+        }
 
         /* =====================================================================
-           BUTTONS & STATUS PILLS
+           BUTTONS
         ===================================================================== */
         .btn-primary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            padding: 0.78rem 1.35rem;
-            border-radius: 999px;
-            background: linear-gradient(135deg, var(--indigo), var(--cyan));
-            color: #fff;
-            font-weight: 700;
-            font-size: 0.88rem;
-            box-shadow: 0 10px 26px -6px var(--glow-cyan);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 32px -6px var(--glow-indigo);
+            padding: 0.78rem 1.4rem;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.45);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn-ghost {
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.55);
+        }
+
+        [data-theme="dark"] .btn-primary {
+            color: #0b1120;
+        }
+
+        .btn-secondary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            padding: 0.76rem 1.25rem;
-            border-radius: 999px;
+            padding: 0.76rem 1.35rem;
+            border-radius: 12px;
             background: var(--bg-surface);
-            border: 1px solid var(--border-strong);
             color: var(--text-primary);
+            border: 1px solid var(--border-strong);
             font-weight: 600;
-            font-size: 0.88rem;
-            backdrop-filter: blur(10px);
+            font-size: 0.92rem;
             transition: all 0.2s ease;
         }
-        .btn-ghost:hover {
-            border-color: var(--cyan);
-            color: var(--cyan);
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
             transform: translateY(-2px);
         }
 
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.38rem 0.9rem;
-            border-radius: 999px;
-            background: var(--glow-emerald);
-            border: 1px solid rgba(16, 185, 129, 0.32);
-            color: var(--emerald);
-            font-family: var(--font-mono);
-            font-size: 0.73rem;
-            font-weight: 600;
-        }
-
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--emerald);
-            animation: pulseAnim 2s infinite;
-        }
-        @keyframes pulseAnim {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-
         /* =====================================================================
-           SECTION HEADERS
+           SECTIONS & REVEAL ANIMATION
         ===================================================================== */
-        section { padding: 4.5rem 0; }
-
-        .section-head {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 2.25rem;
+        section {
+            padding: 4.75rem 0;
         }
 
-        .kicker {
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            font-weight: 600;
+        .section-alt {
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--cyan);
-            margin-bottom: 0.45rem;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
         }
 
         .section-title {
             font-family: var(--font-display);
-            font-size: clamp(1.8rem, 3.2vw, 2.55rem);
-            font-weight: 700;
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 800;
             letter-spacing: -0.025em;
-            line-height: 1.15;
+            line-height: 1.2;
+            color: var(--text-primary);
         }
 
-        .section-sub {
+        .section-subtitle {
+            margin-top: 0.6rem;
+            font-size: 1rem;
             color: var(--text-secondary);
-            font-size: 0.96rem;
-            max-width: 620px;
-            margin-top: 0.5rem;
+            max-width: 640px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* =====================================================================
-           1. DYNAMIC HERO SECTION
+           1. HERO SECTION
         ===================================================================== */
         .hero {
-            padding-top: 3.25rem;
-            padding-bottom: 2.5rem;
+            padding-top: 4.25rem;
+            padding-bottom: 4.5rem;
+            background:
+                radial-gradient(600px circle at 10% 10%, var(--accent-soft), transparent 60%),
+                radial-gradient(500px circle at 92% 20%, var(--teal-soft), transparent 55%),
+                var(--bg-page);
         }
 
         .hero-grid {
             display: grid;
-            grid-template-columns: 1.18fr 0.92fr;
-            gap: 2.5rem;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 3rem;
             align-items: center;
         }
 
-        .hero-headline {
-            font-family: var(--font-display);
-            font-size: clamp(2.4rem, 5vw, 3.9rem);
-            font-weight: 700;
-            letter-spacing: -0.035em;
-            line-height: 1.06;
-            margin: 1rem 0 0.75rem;
-        }
-
-        .kinetic-gradient {
-            background: linear-gradient(120deg, var(--indigo), var(--cyan), var(--emerald), var(--indigo));
-            background-size: 240% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: gradShift 7s linear infinite;
-        }
-        @keyframes gradShift {
-            0% { background-position: 0% center; }
-            100% { background-position: 240% center; }
-        }
-
-        .typing-row {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            min-height: 2rem;
-            margin-bottom: 1.15rem;
-            font-family: var(--font-mono);
-            font-size: clamp(0.92rem, 1.5vw, 1.08rem);
-            color: var(--cyan);
-            font-weight: 600;
-        }
-
-        .cursor-blink {
-            display: inline-block;
-            width: 2px;
-            height: 1.15em;
-            background: var(--emerald);
-            animation: blink 1s step-end infinite;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
-
-        .hero-desc {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            max-width: 600px;
-            margin-bottom: 1.75rem;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        /* Floating Live System Bento Card */
-        .hero-bento {
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.15rem;
-        }
-
-        .bento-top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-        }
-
-        .health-chip {
+        .eyebrow {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            padding: 0.28rem 0.7rem;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
             border-radius: 999px;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 700;
-            background: var(--glow-emerald);
-            color: var(--emerald);
-            border: 1px solid rgba(16, 185, 129, 0.32);
-            transition: all 0.25s ease;
-        }
-        .health-chip.warn { background: var(--glow-amber); color: var(--amber); border-color: rgba(245, 158, 11, 0.4); }
-        .health-chip.crit { background: var(--glow-rose); color: var(--rose); border-color: rgba(244, 63, 94, 0.45); }
-
-        .heartbeat-wrap {
-            background: var(--bg-base);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-md);
-            padding: 0.85rem 0.95rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
         }
 
-        .heartbeat-meta {
-            display: flex;
-            justify-content: space-between;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--teal);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 4.6vw, 3.45rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-title .accent-text {
+            color: var(--accent);
+        }
+
+        .hero-tagline {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            font-weight: 600;
+            color: var(--teal);
+            margin-bottom: 1.15rem;
+        }
+
+        .hero-bio {
+            font-size: 1.02rem;
             color: var(--text-secondary);
-            margin-bottom: 0.45rem;
+            max-width: 580px;
+            margin-bottom: 1.85rem;
         }
 
-        #hero-telemetry-canvas {
-            width: 100%;
-            height: 82px;
-            display: block;
-        }
-
-        /* Circular SVG Uptime/SLA Rings */
-        .rings-row {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.85rem;
-        }
-
-        .ring-box {
+        .hero-buttons {
             display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.85rem;
+        }
+
+        .hero-quick-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .quick-contact-item {
+            display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 0.8rem 0.9rem;
-            border-radius: var(--radius-md);
-            background: var(--bg-base);
-            border: 1px solid var(--border-hairline);
+            gap: 0.45rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
         }
 
-        .ring-svg { width: 48px; height: 48px; transform: rotate(-90deg); flex-shrink: 0; }
-        .ring-track { fill: none; stroke: var(--border-hairline); stroke-width: 5; }
-        .ring-fill { fill: none; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 126; stroke-dashoffset: 126; transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
-
-        .kpi-mini-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.6rem;
+        .quick-contact-item a:hover {
+            color: var(--accent);
+            text-decoration: underline;
         }
 
-        .kpi-mini {
-            padding: 0.7rem 0.55rem;
-            border-radius: var(--radius-sm);
-            background: var(--bg-base);
-            border: 1px solid var(--border-hairline);
+        .copy-mini {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            color: var(--text-muted);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .copy-mini:hover {
+            background: var(--bg-subtle);
+            color: var(--accent);
+        }
+
+        /* Profile Summary Card */
+        .profile-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
             text-align: center;
         }
 
-        .kpi-mini-val {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 1.08rem;
-            color: var(--text-primary);
-        }
-
-        .kpi-mini-lbl {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-top: 0.15rem;
-        }
-
-        /* =====================================================================
-           2. KINETIC DUAL-ROW TECH STACK MARQUEE
-        ===================================================================== */
-        .marquee-section {
-            padding: 1.5rem 0 2.5rem;
-            overflow: hidden;
-            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-        }
-
-        .marquee-track {
-            display: flex;
-            gap: 0.85rem;
-            width: max-content;
-            margin-bottom: 0.75rem;
-        }
-
-        .marquee-left { animation: scrollLeft 34s linear infinite; }
-        .marquee-right { animation: scrollRight 38s linear infinite; }
-        .marquee-section:hover .marquee-track { animation-play-state: paused; }
-
-        @keyframes scrollLeft {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        @keyframes scrollRight {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0); }
-        }
-
-        .tech-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.55rem 1.05rem;
-            border-radius: 999px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-
-        .tech-pill:hover {
-            border-color: var(--cyan);
-            color: var(--cyan);
-            background: var(--glow-cyan);
-            transform: translateY(-2px);
-        }
-
-        .pill-dot {
-            width: 7px;
-            height: 7px;
+        .profile-avatar {
+            width: 92px;
+            height: 92px;
             border-radius: 50%;
-            background: var(--cyan);
-        }
-
-        /* =====================================================================
-           3. LIVE OPS & ARCHITECTURE BENTO SHOWCASE
-        ===================================================================== */
-        .ops-bento-grid {
-            display: grid;
-            grid-template-columns: 1.25fr 0.95fr;
-            gap: 1.5rem;
-            align-items: stretch;
-        }
-
-        .ops-card {
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.15rem;
-        }
-
-        .topology-stage {
-            position: relative;
-            background: var(--bg-base);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-md);
-            padding: 1.1rem;
-        }
-
-        .topo-svg-lines {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .flow-line {
-            stroke: var(--cyan);
-            stroke-width: 1.8;
-            stroke-dasharray: 6 6;
-            opacity: 0.45;
-            animation: dashFlow 1.8s linear infinite;
-        }
-        .flow-line.alert { stroke: var(--rose); opacity: 0.9; }
-        @keyframes dashFlow { to { stroke-dashoffset: -24; } }
-
-        .topo-nodes {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.8rem;
-        }
-
-        .topo-node {
-            text-align: left;
-            padding: 0.85rem 0.95rem;
-            border-radius: var(--radius-sm);
-            background: var(--bg-surface-solid);
-            border: 1px solid var(--border-hairline);
-            transition: all 0.25s ease;
-        }
-        .topo-node:hover { border-color: var(--cyan); transform: translateY(-2px); }
-        .topo-node.active { border-color: var(--cyan); box-shadow: 0 0 0 2px var(--glow-cyan); }
-        .topo-node.full { grid-column: span 2; }
-        .topo-node.state-crit { border-color: var(--rose); background: var(--glow-rose); }
-        .topo-node.state-warn { border-color: var(--amber); background: var(--glow-amber); }
-
-        .node-head {
+            margin: 0 auto 1.1rem;
+            background: linear-gradient(135deg, var(--accent), var(--teal));
+            color: #ffffff;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 0.4rem;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.35);
+        }
+
+        .profile-name {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
             margin-bottom: 0.25rem;
         }
 
-        .node-title {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 0.8rem;
+        .profile-role {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
         }
 
-        .node-tag {
-            font-family: var(--font-mono);
-            font-size: 0.64rem;
-            font-weight: 700;
-            padding: 0.14rem 0.45rem;
-            border-radius: 999px;
-            background: var(--glow-emerald);
-            color: var(--emerald);
+        .profile-location {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
         }
-        .node-tag.standby { background: var(--glow-cyan); color: var(--cyan); }
-        .node-tag.warn { background: var(--glow-amber); color: var(--amber); }
-        .node-tag.crit { background: var(--glow-rose); color: var(--rose); }
 
-        .node-sub { font-size: 0.75rem; color: var(--text-secondary); }
-
-        .scenario-bar {
+        .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 0.55rem;
+            gap: 0.85rem;
+            text-align: left;
         }
 
-        .scenario-btn {
-            padding: 0.62rem 0.8rem;
+        .stat-box {
+            padding: 0.95rem 1rem;
             border-radius: var(--radius-sm);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-strong);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .stat-label {
             font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            transition: all 0.2s ease;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
         }
-        .scenario-btn:hover:not(:disabled) {
-            border-color: var(--cyan);
-            color: var(--cyan);
-            background: var(--glow-cyan);
-        }
-        .scenario-btn.danger:hover:not(:disabled) {
-            border-color: var(--rose);
-            color: var(--rose);
-            background: var(--glow-rose);
-        }
-        .scenario-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        .inspector-card {
-            padding: 0.85rem 1rem;
-            border-radius: var(--radius-sm);
-            background: var(--bg-base);
-            border: 1px solid var(--border-hairline);
-            font-size: 0.82rem;
-        }
-
-        .ops-console {
-            padding: 0.7rem 0.85rem;
-            border-radius: var(--radius-sm);
-            background: #040711;
-            color: #cbd5e1;
-            border: 1px solid var(--border-hairline);
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            height: 92px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        /* Right Bento: P1-P4 Incident Playbook Simulator */
-        .segmented-tabs {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.35rem;
-            padding: 0.3rem;
-            border-radius: var(--radius-sm);
-            background: var(--bg-base);
-            border: 1px solid var(--border-hairline);
-        }
-
-        .seg-tab {
-            padding: 0.48rem 0.35rem;
-            border-radius: 7px;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            transition: all 0.2s ease;
-        }
-        .seg-tab.active {
-            background: var(--bg-elevated);
-            color: var(--text-primary);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
-
-        .playbook-steps {
-            display: flex;
-            flex-direction: column;
-            gap: 0.55rem;
-        }
-
-        .pb-step {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.65rem;
-            padding: 0.72rem 0.9rem;
-            border-radius: var(--radius-sm);
-            background: var(--bg-base);
-            border: 1px solid var(--border-hairline);
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            transition: all 0.25s ease;
-        }
-        .pb-step.done {
-            border-color: rgba(16, 185, 129, 0.45);
-            background: var(--glow-emerald);
-            color: var(--text-primary);
-        }
-
-        .rca-summary {
-            padding: 0.85rem 0.95rem;
-            border-radius: var(--radius-sm);
-            background: var(--glow-emerald);
-            border: 1px solid rgba(16, 185, 129, 0.38);
-            font-size: 0.82rem;
-            display: none;
-        }
-        .rca-summary.visible { display: block; animation: fadeIn 0.35s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
         /* =====================================================================
-           4. FILTERABLE SKILLS MATRIX (EXACT 11 SKILLS)
+           2. ABOUT SECTION
+        ===================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .about-text p + p {
+            margin-top: 1rem;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .highlight-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.35rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
+        }
+
+        .highlight-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.85rem;
+        }
+
+        .highlight-icon.teal {
+            background: var(--teal-soft);
+            color: var(--teal);
+        }
+
+        .highlight-title {
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .highlight-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* =====================================================================
+           3. EXPERIENCE SECTION
+        ===================================================================== */
+        .exp-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .exp-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .exp-role {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .exp-company {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 0.2rem;
+        }
+
+        .period-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.42rem 0.95rem;
+            border-radius: 999px;
+            background: var(--teal-soft);
+            color: var(--teal);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .tab-bar {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            padding: 0.32rem;
+            border-radius: 12px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.52rem 1rem;
+            border-radius: 9px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            background: var(--bg-surface);
+            color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .exp-group-label {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin: 1.5rem 0 0.85rem;
+        }
+
+        .exp-group-label:first-child {
+            margin-top: 0;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem 1.5rem;
+        }
+
+        .bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .bullet-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.16rem;
+        }
+
+        .tech-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .chip {
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           4. SKILLS SECTION
         ===================================================================== */
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
+            gap: 0.55rem;
+            margin-bottom: 2rem;
         }
 
         .filter-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.52rem 1rem;
+            padding: 0.5rem 1.05rem;
             border-radius: 999px;
+            border: 1px solid var(--border);
             background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            font-size: 0.82rem;
-            font-weight: 600;
             color: var(--text-secondary);
+            font-size: 0.86rem;
+            font-weight: 600;
             transition: all 0.2s ease;
         }
-        .filter-pill:hover { border-color: var(--cyan); color: var(--cyan); }
-        .filter-pill.active {
-            background: linear-gradient(135deg, var(--indigo), var(--cyan));
-            border-color: transparent;
-            color: #fff;
+
+        .filter-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
-        .count-badge {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            padding: 0.08rem 0.42rem;
-            border-radius: 999px;
-            background: rgba(148, 163, 184, 0.18);
+        .filter-pill.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
         }
-        .filter-pill.active .count-badge { background: rgba(255, 255, 255, 0.24); }
+
+        [data-theme="dark"] .filter-pill.active {
+            color: #0b1120;
+        }
 
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.15rem;
         }
 
         .skill-card {
-            padding: 1.25rem;
-            text-align: left;
-            cursor: pointer;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.4rem;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
-            gap: 0.55rem;
+            gap: 0.6rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
         }
 
-        .skill-card.selected {
-            border-color: var(--emerald);
-            box-shadow: 0 0 0 2px var(--glow-emerald);
+        .skill-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
         }
 
-        .skill-icon-wrap {
+        .skill-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .skill-icon {
             width: 38px;
             height: 38px;
             border-radius: 10px;
-            background: var(--glow-cyan);
-            color: var(--cyan);
-            display: flex;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: inline-flex;
             align-items: center;
             justify-content: center;
         }
 
-        .skill-title {
-            font-family: var(--font-display);
+        .skill-cat {
+            font-size: 0.72rem;
             font-weight: 700;
-            font-size: 0.98rem;
-            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--teal);
+            background: var(--teal-soft);
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .skill-name {
+            font-family: var(--font-display);
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.35;
         }
 
         .skill-desc {
-            font-size: 0.82rem;
+            font-size: 0.86rem;
             color: var(--text-secondary);
+            line-height: 1.5;
         }
 
         /* =====================================================================
-           5. EXPERIENCE & RESPONSIBILITIES EXPLORER (TCS)
-        ===================================================================== */
-        .exp-shell {
-            padding: 1.75rem;
-        }
-
-        .exp-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border-hairline);
-            margin-bottom: 1.25rem;
-        }
-
-        .exp-controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .exp-switcher {
-            display: inline-flex;
-            padding: 0.28rem;
-            border-radius: 999px;
-            background: var(--bg-base);
-            border: 1px solid var(--border-hairline);
-        }
-
-        .exp-switch-btn {
-            padding: 0.5rem 1.05rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            transition: all 0.2s ease;
-        }
-        .exp-switch-btn.active {
-            background: linear-gradient(135deg, var(--indigo), var(--cyan));
-            color: #fff;
-        }
-
-        .exp-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.9rem;
-            list-style: none;
-        }
-
-        .exp-item {
-            padding: 1rem 1.1rem;
-            border-radius: var(--radius-md);
-            background: var(--bg-base);
-            border: 1px solid var(--border-hairline);
-            font-size: 0.89rem;
-            color: var(--text-secondary);
-            display: flex;
-            gap: 0.7rem;
-            align-items: flex-start;
-            transition: all 0.3s ease;
-        }
-
-        .exp-item.pulse-highlight {
-            border-color: var(--emerald);
-            background: var(--glow-emerald);
-            color: var(--text-primary);
-            transform: translateY(-2px);
-        }
-
-        .exp-item.dimmed { opacity: 0.35; }
-
-        /* =====================================================================
-           6. 3D-FLIP CERTIFICATIONS & EDUCATION
+           5. CERTIFICATIONS SECTION
         ===================================================================== */
         .certs-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1.35rem;
-            margin-bottom: 1.5rem;
         }
 
-        .flip-scene {
-            perspective: 1200px;
-            height: 245px;
-            cursor: pointer;
-        }
-
-        .flip-card {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-            transform-style: preserve-3d;
-        }
-
-        .flip-scene.flipped .flip-card { transform: rotateY(180deg); }
-
-        .flip-face {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
+        .cert-card {
             background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            backdrop-filter: blur(16px);
-            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.65rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
+            gap: 0.85rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        /* Holographic Sheen on Hover */
-        .flip-face::after {
-            content: '';
+        .cert-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cert-stripe {
             position: absolute;
-            inset: 0;
-            background: linear-gradient(125deg, transparent 30%, rgba(255,255,255,0.08) 48%, transparent 65%);
-            transform: translateX(-100%);
-            transition: transform 0.7s ease;
-            pointer-events: none;
-        }
-        .flip-scene:hover .flip-face::after { transform: translateX(100%); }
-
-        .flip-back {
-            transform: rotateY(180deg);
-            background: var(--bg-elevated);
-            border-color: var(--cyan);
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
         }
 
-        .cert-badge {
-            font-family: var(--font-mono);
+        .cert-stripe.gcp {
+            background: var(--teal);
+        }
+
+        .cert-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .cert-code {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .cert-code.gcp {
+            background: var(--teal-soft);
+            color: var(--teal);
+        }
+
+        .cert-title {
+            font-family: var(--font-display);
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .cert-issuer {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .cert-summary {
+            font-size: 0.87rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-top: auto;
+        }
+
+        /* =====================================================================
+           6. EDUCATION SECTION
+        ===================================================================== */
+        .timeline-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .edu-left {
+            display: flex;
+            align-items: center;
+            gap: 1.15rem;
+        }
+
+        .edu-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .edu-degree {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .edu-school {
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        /* =====================================================================
+           7. CONTACT SECTION
+        ===================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.2fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.4rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-label {
             font-size: 0.74rem;
             font-weight: 700;
-            padding: 0.28rem 0.68rem;
-            border-radius: 999px;
-            background: var(--glow-cyan);
-            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
         }
 
-        .edu-bento {
-            padding: 1.5rem 1.75rem;
+        .contact-value {
+            font-family: var(--font-display);
+            font-size: 1.02rem;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .form-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-page);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .form-error {
+            display: none;
+            font-size: 0.84rem;
+            color: #dc2626;
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+        }
+
+        .form-success {
+            display: none;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            background: var(--teal-soft);
+            border: 1px solid var(--teal);
+            color: var(--teal);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .form-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* =====================================================================
+           FOOTER, BACK TO TOP & TOAST
+        ===================================================================== */
+        .site-footer {
+            border-top: 1px solid var(--border);
+            background: var(--bg-surface);
+            padding: 2rem 0;
+        }
+
+        .footer-inner {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
         }
 
-        /* =====================================================================
-           7. CONTACT HUB (FLOATING LABELS)
-        ===================================================================== */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 0.95fr 1.25fr;
-            gap: 1.5rem;
-        }
-
-        .contact-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 0.95rem;
-        }
-
-        .contact-tile {
-            padding: 1.15rem 1.3rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-        }
-
-        .contact-form {
-            padding: 1.75rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.05rem;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.95rem;
-        }
-
-        .float-field {
-            position: relative;
-        }
-
-        .float-field input, .float-field textarea {
-            width: 100%;
-            padding: 1.05rem 0.95rem 0.5rem;
-            border-radius: var(--radius-sm);
-            background: var(--bg-base);
-            border: 1px solid var(--border-strong);
-            color: var(--text-primary);
-            font-size: 0.9rem;
-            outline: none;
-            transition: border-color 0.2s ease;
-        }
-
-        .float-field input:focus, .float-field textarea:focus {
-            border-color: var(--cyan);
-        }
-
-        .float-field label {
-            position: absolute;
-            left: 0.95rem;
-            top: 0.85rem;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            pointer-events: none;
-            transition: all 0.2s ease;
-        }
-
-        .float-field input:focus + label,
-        .float-field input:not(:placeholder-shown) + label,
-        .float-field textarea:focus + label,
-        .float-field textarea:not(:placeholder-shown) + label {
-            top: 0.28rem;
-            font-size: 0.66rem;
-            font-family: var(--font-mono);
-            text-transform: uppercase;
-            color: var(--cyan);
-        }
-
-        /* =====================================================================
-           SLIDE-OVER SLES TERMINAL DRAWER & FLOATING TRIGGER
-        ===================================================================== */
-        .fab-terminal {
-            position: fixed;
-            bottom: 1.4rem;
-            right: 1.4rem;
-            z-index: 70;
-            width: 52px;
-            height: 52px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, var(--indigo), var(--cyan));
-            color: #fff;
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 1rem;
-            box-shadow: 0 12px 28px -4px var(--glow-cyan);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s ease;
-        }
-        .fab-terminal:hover { transform: scale(1.08); }
-
-        .drawer-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 85;
-            background: rgba(2, 6, 23, 0.62);
-            backdrop-filter: blur(5px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-        .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-
-        .terminal-drawer {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: min(560px, 100vw);
-            z-index: 90;
-            background: #050914;
-            color: #e2e8f0;
-            border-left: 1px solid rgba(148, 163, 184, 0.2);
-            transform: translateX(100%);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex;
-            flex-direction: column;
-            font-family: var(--font-mono);
-        }
-        .terminal-drawer.open { transform: translateX(0); }
-
-        .term-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.9rem 1.1rem;
-            background: #0c1324;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-            font-size: 0.78rem;
-        }
-
-        .term-chips {
+        .footer-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.4rem;
-            padding: 0.7rem 1rem;
-            background: #080d1a;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            gap: 1.25rem;
         }
 
-        .term-chip {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            padding: 0.24rem 0.58rem;
-            border-radius: 6px;
-            background: #162036;
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.26);
-        }
-        .term-chip:hover { background: rgba(6, 182, 212, 0.22); }
-
-        .term-body {
-            flex: 1;
-            overflow-y: auto;
-            padding: 1rem 1.15rem;
-            font-size: 0.8rem;
-            line-height: 1.55;
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
+        .footer-links a:hover {
+            color: var(--accent);
         }
 
-        .term-input-bar {
+        #back-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #ffffff;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.85rem 1.1rem;
-            background: #0c1324;
-            border-top: 1px solid rgba(148, 163, 184, 0.16);
-        }
-
-        #term-input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #f8fafc;
-            font-family: var(--font-mono);
-            font-size: 0.84rem;
-        }
-
-        /* =====================================================================
-           CMD+K COMMAND PALETTE & TOASTS
-        ===================================================================== */
-        .cmd-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: rgba(2, 6, 23, 0.72);
-            backdrop-filter: blur(6px);
-            display: none;
-            align-items: flex-start;
             justify-content: center;
-            padding: 12vh 1rem 1rem;
-        }
-        .cmd-overlay.open { display: flex; }
-
-        .cmd-box {
-            width: 100%;
-            max-width: 560px;
-            border-radius: var(--radius-lg);
-            background: var(--bg-surface-solid);
-            border: 1px solid var(--border-strong);
-            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
-            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 50;
         }
 
-        .cmd-top {
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-            padding: 0.95rem 1.15rem;
-            border-bottom: 1px solid var(--border-hairline);
+        #back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
         }
 
-        #cmd-input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text-primary);
-            font-size: 0.95rem;
+        [data-theme="dark"] #back-to-top {
+            color: #0b1120;
         }
 
-        .cmd-results {
-            max-height: 320px;
-            overflow-y: auto;
-            padding: 0.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        .cmd-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.68rem 0.9rem;
-            border-radius: var(--radius-sm);
-            font-size: 0.85rem;
-            text-align: left;
-            color: var(--text-primary);
-        }
-        .cmd-item:hover, .cmd-item.active { background: var(--glow-cyan); color: var(--cyan); }
-
-        #toast-stack {
+        #toast-container {
             position: fixed;
-            bottom: 1.4rem;
-            left: 1.4rem;
+            bottom: 1.5rem;
+            left: 1.5rem;
             z-index: 120;
             display: flex;
             flex-direction: column;
@@ -1405,211 +1205,332 @@
         }
 
         .toast {
-            pointer-events: auto;
-            padding: 0.75rem 1.05rem;
-            border-radius: var(--radius-md);
-            background: #0c1324;
+            background: #0f172a;
             color: #f8fafc;
-            border: 1px solid rgba(6, 182, 212, 0.4);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-            font-size: 0.83rem;
-            font-weight: 600;
+            padding: 0.72rem 1.05rem;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            animation: slideUpToast 0.25s ease;
+            animation: toastIn 0.25s ease;
         }
-        @keyframes slideUpToast { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        footer {
-            border-top: 1px solid var(--border-hairline);
-            padding: 2rem 0 2.5rem;
-            margin-top: 2rem;
-            font-size: 0.82rem;
-            color: var(--text-secondary);
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* =====================================================================
-           RESPONSIVE BREAKPOINTS
+           RESPONSIVE DESIGN
         ===================================================================== */
-        @media (max-width: 1024px) {
-            .hero-grid, .ops-bento-grid, .contact-grid { grid-template-columns: 1fr; }
-            .certs-grid { grid-template-columns: 1fr; }
-            .exp-grid { grid-template-columns: 1fr; }
+        @media (max-width: 960px) {
+            .hero-grid,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .certs-grid {
+                grid-template-columns: 1fr;
+            }
+            .bullet-list {
+                grid-template-columns: 1fr;
+            }
         }
 
-        @media (max-width: 820px) {
-            .nav-links, .hide-sm { display: none; }
-            .mobile-menu-btn { display: inline-flex; }
-            .form-grid, .scenario-bar, .topo-nodes { grid-template-columns: 1fr; }
-            .topo-node.full { grid-column: span 1; }
-            .kpi-mini-grid { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 780px) {
+            .nav-links,
+            .hide-mobile {
+                display: none;
+            }
+            .hamburger {
+                display: inline-flex;
+            }
+            .highlights-grid,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 3.5rem 0;
+            }
+            .hero {
+                padding-top: 2.75rem;
+                padding-bottom: 3.25rem;
+            }
+            .exp-card,
+            .form-card,
+            .timeline-card {
+                padding: 1.5rem;
+            }
         }
 
         /* =====================================================================
-           CLEAN PRINT / SAVE PDF RESUME STYLING
+           PRINT / PDF RESUME STYLESHEET
         ===================================================================== */
         @media print {
-            body { background: #fff !important; color: #0f172a !important; }
-            .aurora-bg, #constellation-canvas, #scroll-progress, .nav-wrap, .marquee-section,
-            #live-ops, .fab-terminal, .drawer-backdrop, .terminal-drawer, .cmd-overlay,
-            #toast-stack, .no-print, .contact-form { display: none !important; }
-            section { padding: 1.2rem 0 !important; }
-            .reveal { opacity: 1 !important; transform: none !important; }
-            .spotlight-card, .flip-face, .exp-item, .kpi-mini {
-                background: #fff !important;
+            body {
+                background: #ffffff !important;
                 color: #0f172a !important;
+            }
+            #scroll-progress,
+            .site-header,
+            .hero-buttons,
+            .copy-mini,
+            .tab-bar,
+            .filter-bar,
+            .form-card,
+            .contact-actions,
+            #back-to-top,
+            #toast-container,
+            .site-footer,
+            .no-print {
+                display: none !important;
+            }
+            section {
+                padding: 1.25rem 0 !important;
+                background: #ffffff !important;
+                border: none !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .profile-card,
+            .highlight-card,
+            .exp-card,
+            .skill-card,
+            .cert-card,
+            .timeline-card,
+            .contact-card {
+                background: #ffffff !important;
                 border: 1px solid #cbd5e1 !important;
                 box-shadow: none !important;
+                break-inside: avoid;
             }
-            .flip-scene { height: auto !important; }
-            .flip-card { transform: none !important; }
-            .flip-back { display: none !important; }
-            .flip-face { position: relative !important; }
+            .bullet-list {
+                grid-template-columns: 1fr !important;
+            }
+            .certs-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+            .cert-stripe {
+                display: none !important;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Ambient Aurora & 60fps Constellation Background -->
-    <div class="aurora-bg" aria-hidden="true">
-        <div class="aurora-blob blob-1"></div>
-        <div class="aurora-blob blob-2"></div>
-        <div class="aurora-blob blob-3"></div>
-    </div>
-    <canvas id="constellation-canvas" aria-hidden="true"></canvas>
-    <div id="scroll-progress"></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Floating Glass Pill Navigation Bar -->
-    <div class="nav-wrap">
-        <header class="navbar-pill">
-            <a href="#overview" class="brand">
-                <div class="brand-badge">GM</div>
-                <div class="brand-label">
-                    <span class="brand-name">Gowri Mallesh</span>
-                    <span class="brand-role">SAP HEC · SLES</span>
-                </div>
+    <!-- =====================================================================
+         1. STICKY HEADER
+    ====================================================================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="Home">
+                <span class="brand-monogram">GM</span>
+                <span>Gowri Mallesh</span>
             </a>
 
-            <nav class="nav-links" aria-label="Primary Navigation">
-                <a href="#overview" class="nav-link active" data-section="overview">Overview</a>
-                <a href="#live-ops" class="nav-link" data-section="live-ops">Live Ops</a>
-                <a href="#skills" class="nav-link" data-section="skills">Skills</a>
-                <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-                <a href="#credentials" class="nav-link" data-section="credentials">Credentials</a>
-                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#about" class="nav-link" data-nav="about">About</a>
+                <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+                <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+                <a href="#certifications" class="nav-link" data-nav="certifications">Certifications</a>
+                <a href="#education" class="nav-link" data-nav="education">Education</a>
+                <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
             </nav>
 
-            <div class="nav-actions">
-                <button class="nav-btn" onclick="openCmdPalette()" title="Command Palette (Cmd+K / Ctrl+K)">
-                    <span class="hide-sm">Search</span>
-                    <span class="kbd">⌘K</span>
+            <div class="header-actions">
+                <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle Dark/Light Mode">
+                    <!-- Icon injected by JS -->
                 </button>
-                <button class="nav-btn nav-btn-icon mono" onclick="toggleTerminalDrawer()" title="Open SLES Terminal">&gt;_</button>
-                <button id="theme-btn" class="nav-btn nav-btn-icon" onclick="toggleTheme()" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">☀</button>
-                <button class="nav-btn hide-sm" onclick="window.print()" title="Print / Save PDF CV">Print CV</button>
-                <button class="nav-btn nav-btn-icon mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+                <button type="button" class="btn-outline-sm hide-mobile" onclick="window.print()" aria-label="Print or save PDF resume">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    <span>Print / PDF</span>
+                </button>
+                <button type="button" id="menu-toggle" class="icon-btn hamburger" aria-label="Open navigation menu" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
             </div>
-        </header>
-
-        <div id="mobile-nav-panel" class="mobile-nav-panel">
-            <a href="#overview" class="nav-link" onclick="toggleMobileNav()">Overview</a>
-            <a href="#live-ops" class="nav-link" onclick="toggleMobileNav()">Live Ops</a>
-            <a href="#skills" class="nav-link" onclick="toggleMobileNav()">Skills</a>
-            <a href="#experience" class="nav-link" onclick="toggleMobileNav()">Experience</a>
-            <a href="#credentials" class="nav-link" onclick="toggleMobileNav()">Credentials</a>
-            <a href="#contact" class="nav-link" onclick="toggleMobileNav()">Contact</a>
-            <button class="nav-btn" onclick="window.print(); toggleMobileNav();">Print / Save PDF CV</button>
         </div>
-    </div>
 
-    <main>
+        <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+            <a href="#about" class="nav-link" data-mobile-link>About</a>
+            <a href="#experience" class="nav-link" data-mobile-link>Experience</a>
+            <a href="#skills" class="nav-link" data-mobile-link>Skills</a>
+            <a href="#certifications" class="nav-link" data-mobile-link>Certifications</a>
+            <a href="#education" class="nav-link" data-mobile-link>Education</a>
+            <a href="#contact" class="nav-link" data-mobile-link>Contact</a>
+            <button type="button" class="btn-outline-sm" style="margin-top:0.5rem;justify-content:center;" onclick="window.print()">Print / Save PDF</button>
+        </nav>
+    </header>
+
+    <main id="top">
         <!-- =================================================================
-             1. DYNAMIC HERO SECTION
+             2. HERO SECTION
         ================================================================== -->
-        <section id="overview" class="hero">
+        <section class="hero">
             <div class="container hero-grid">
-                <div class="reveal">
-                    <div class="status-pill">
-                        <span class="pulse-dot"></span>
-                        <span>SAP HEC &amp; SLES Infrastructure Specialist · Bengaluru</span>
+                <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span>System Administrator · TCS, Bengaluru</span>
                     </div>
 
-                    <h1 class="hero-headline">
-                        Ulligaddala <span class="kinetic-gradient">Gowri Mallesh</span>
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="accent-text">Ulligaddala Gowri Mallesh</span>
                     </h1>
 
-                    <div class="typing-row" aria-live="polite">
-                        <span style="color:var(--text-muted);">&gt;</span>
-                        <span id="typing-text"></span>
-                        <span class="cursor-blink"></span>
-                    </div>
+                    <p class="hero-tagline">SAP HANA Enterprise Cloud &amp; SUSE Linux Specialist</p>
 
-                    <p class="hero-desc">
-                        Dedicated and detail-oriented professional with 4 years of experience in SAP Server Management within HANA Enterprise Cloud (HEC) environments. Hands-on expertise in managing daily SAP operations on Linux SUSE, including system monitoring, backup, and performance tuning. Skilled in handling incidents, troubleshooting technical issues, and coordinating with technical teams to maintain system stability.
+                    <p class="hero-bio">
+                        Dedicated System Administrator with 4 years of experience managing daily SAP operations on SUSE Linux Enterprise Server within HANA Enterprise Cloud (HEC) environments. Focused on proactive monitoring, backup operations, incident resolution, and maintaining reliable system stability.
                     </p>
 
-                    <div class="hero-actions no-print">
-                        <a href="#live-ops" class="btn-primary">Explore Live Architecture</a>
-                        <button class="btn-ghost mono" onclick="toggleTerminalDrawer()">&gt;_ Open SLES Terminal</button>
-                        <a href="#contact" class="btn-ghost">Get In Touch</a>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-primary">Contact Me</a>
+                        <a href="#experience" class="btn-secondary">View Experience</a>
+                    </div>
+
+                    <div class="hero-quick-contacts">
+                        <div class="quick-contact-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <a href="mailto:gowrimallesh77@gmail.com">gowrimallesh77@gmail.com</a>
+                            <button type="button" class="copy-mini" onclick="copyToClipboard('gowrimallesh77@gmail.com', 'Email address copied!')" aria-label="Copy email address" title="Copy email">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="quick-contact-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <a href="tel:+919014270009">+91 9014270009</a>
+                            <button type="button" class="copy-mini" onclick="copyToClipboard('+91 9014270009', 'Phone number copied!')" aria-label="Copy phone number" title="Copy phone">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Floating Live System Bento Card -->
-                <div class="spotlight-card hero-bento reveal tilt-card">
-                    <div class="bento-top-bar">
-                        <span class="mono" style="font-size:0.74rem;color:var(--text-secondary);font-weight:600;">SAP HEC · LIVE TELEMETRY</span>
-                        <span id="hero-health-chip" class="health-chip">● HA SYNCED</span>
-                    </div>
+                <!-- Elegant Profile Summary Card -->
+                <aside class="profile-card" aria-label="Profile Summary">
+                    <div class="profile-avatar" aria-hidden="true">UGM</div>
+                    <h2 class="profile-name">Ulligaddala Gowri Mallesh</h2>
+                    <p class="profile-role">System Administrator</p>
+                    <p class="profile-location">Bengaluru, India</p>
 
-                    <div class="heartbeat-wrap">
-                        <div class="heartbeat-meta">
-                            <span>CLUSTER LOAD &amp; HEARTBEAT</span>
-                            <span style="color:var(--cyan);">CPU <strong id="hero-cpu">22%</strong> · MEM <strong id="hero-mem">61%</strong></span>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-value">4 Years</div>
+                            <div class="stat-label">Experience</div>
                         </div>
-                        <canvas id="hero-telemetry-canvas"></canvas>
+                        <div class="stat-box">
+                            <div class="stat-value">2021–Present</div>
+                            <div class="stat-label">At TCS</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Cloud Certs</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">P1–P4</div>
+                            <div class="stat-label">Ticket Ops</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. ABOUT SECTION
+        ================================================================== -->
+        <section id="about" class="section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">About Me</span>
+                    <h2 class="section-title">Profile Summary</h2>
+                </div>
+
+                <div class="about-grid reveal">
+                    <div class="about-text">
+                        <p>
+                            Dedicated and detail-oriented professional with 4 years of experience in SAP Server Management within HANA Enterprise Cloud (HEC) environments. Hands-on expertise in managing daily SAP operations on Linux SUSE, including system monitoring, backup, and performance tuning.
+                        </p>
+                        <p>
+                            Skilled in handling incidents, troubleshooting technical issues, and coordinating with technical teams to maintain system stability. Committed to SLA compliance, GxP audit readiness, accurate account management, and mentoring team members during shift operations.
+                        </p>
                     </div>
 
-                    <div class="rings-row">
-                        <div class="ring-box">
-                            <svg class="ring-svg" viewBox="0 0 48 48">
-                                <circle class="ring-track" cx="24" cy="24" r="20"></circle>
-                                <circle class="ring-fill" id="ring-sla" cx="24" cy="24" r="20" stroke="var(--emerald)"></circle>
-                            </svg>
-                            <div>
-                                <div class="display" style="font-weight:700;font-size:1.05rem;">99.9%</div>
-                                <div class="mono" style="font-size:0.66rem;color:var(--text-muted);">HA UPTIME TARGET</div>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <div class="highlight-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                                    <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                                    <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                                    <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+                                </svg>
                             </div>
+                            <h3 class="highlight-title">SAP HEC &amp; SUSE Linux</h3>
+                            <p class="highlight-desc">Daily SAP server operations, patching, LVM, NFS/SAMBA, and OS-level administration on SLES.</p>
                         </div>
-                        <div class="ring-box">
-                            <svg class="ring-svg" viewBox="0 0 48 48">
-                                <circle class="ring-track" cx="24" cy="24" r="20"></circle>
-                                <circle class="ring-fill" id="ring-gxp" cx="24" cy="24" r="20" stroke="var(--cyan)"></circle>
-                            </svg>
-                            <div>
-                                <div class="display" style="font-weight:700;font-size:1.05rem;">100%</div>
-                                <div class="mono" style="font-size:0.66rem;color:var(--text-muted);">GxP &amp; SLA AUDIT</div>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="kpi-mini-grid">
-                        <div class="kpi-mini">
-                            <div class="kpi-mini-val"><span class="count-up" data-target="4">0</span>+ Yrs</div>
-                            <div class="kpi-mini-lbl">SAP HEC</div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon teal" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <polyline points="9 12 11 14 15 10"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="highlight-title">Monitoring &amp; GxP Compliance</h3>
+                            <p class="highlight-desc">Proactive health tracking with Grafana, Prometheus, and Azure Monitor alongside monthly GxP audit checks.</p>
                         </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-mini-val">P1–P4</div>
-                            <div class="kpi-mini-lbl">SLA Ops</div>
+
+                        <div class="highlight-card">
+                            <div class="highlight-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg>
+                            </div>
+                            <h3 class="highlight-title">Incident &amp; Backup Operations</h3>
+                            <p class="highlight-desc">HANA DB backup operations, P1–P4 ticket handling, RCA facilitation, and SLA-focused outage coordination.</p>
                         </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-mini-val"><span class="count-up" data-target="3">0</span>x</div>
-                            <div class="kpi-mini-lbl">Cloud Certs</div>
-                        </div>
-                        <div class="kpi-mini">
-                            <div class="kpi-mini-val">GxP</div>
-                            <div class="kpi-mini-lbl">Compliant</div>
+
+                        <div class="highlight-card">
+                            <div class="highlight-icon teal" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h3 class="highlight-title">Team Leadership &amp; Collaboration</h3>
+                            <p class="highlight-desc">Shift leadership, task delegation, KT to new employees, and coordination with customers, TSMs, and CDMs.</p>
                         </div>
                     </div>
                 </div>
@@ -1617,359 +1538,230 @@
         </section>
 
         <!-- =================================================================
-             2. KINETIC DUAL-ROW TECH STACK MARQUEE
+             4. EXPERIENCE SECTION
         ================================================================== -->
-        <div class="marquee-section no-print" aria-label="Core Technologies">
-            <div class="marquee-track marquee-left" id="marquee-row-1"></div>
-            <div class="marquee-track marquee-right" id="marquee-row-2"></div>
-        </div>
-
-        <!-- =================================================================
-             3. INTERACTIVE BENTO "LIVE OPS & ARCHITECTURE" SHOWCASE
-        ================================================================== -->
-        <section id="live-ops">
+        <section id="experience">
             <div class="container">
-                <div class="section-head reveal">
-                    <div>
-                        <div class="kicker">Interactive Infrastructure Lab</div>
-                        <h2 class="section-title">Live Ops &amp; Architecture Showcase</h2>
-                        <p class="section-sub">
-                            Explore a live simulation of Gowri's SAP HEC Pacemaker High-Availability cluster and P1–P4 incident remediation playbooks.
-                        </p>
-                    </div>
+                <div class="section-header reveal">
+                    <span class="section-kicker">Career</span>
+                    <h2 class="section-title">Work Experience</h2>
+                    <p class="section-subtitle">Switch between core experience highlights, daily operational responsibilities, or view everything together.</p>
                 </div>
 
-                <div class="ops-bento-grid">
-                    <!-- Left Bento: SAP HEC & Pacemaker HA Visualizer -->
-                    <div class="spotlight-card ops-card reveal">
-                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-                            <div>
-                                <div class="mono" style="font-size:0.7rem;color:var(--cyan);font-weight:700;">TOPOLOGY VISUALIZER</div>
-                                <h3 class="display" style="font-size:1.15rem;font-weight:700;">SAP HEC &amp; Pacemaker HA Cluster</h3>
-                            </div>
-                            <span id="sim-status-pill" class="health-chip">● HEALTHY</span>
+                <div class="exp-card reveal">
+                    <div class="exp-top">
+                        <div>
+                            <h3 class="exp-role">System Administrator</h3>
+                            <p class="exp-company">Tata Consultancy Services Limited, Bengaluru</p>
                         </div>
-
-                        <div class="topology-stage">
-                            <svg class="topo-svg-lines" viewBox="0 0 400 220" preserveAspectRatio="none">
-                                <line id="flow-1" class="flow-line" x1="100" y1="45" x2="300" y2="45"></line>
-                                <line id="flow-2" class="flow-line" x1="100" y1="55" x2="100" y2="120"></line>
-                                <line id="flow-3" class="flow-line" x1="300" y1="55" x2="300" y2="120"></line>
-                                <line id="flow-4" class="flow-line" x1="200" y1="125" x2="200" y2="185"></line>
-                            </svg>
-
-                            <div class="topo-nodes">
-                                <button class="topo-node active" id="tn-hana-1" onclick="inspectTopoNode('hana-sles-01')">
-                                    <div class="node-head">
-                                        <span class="node-title">hana-sles-01</span>
-                                        <span class="node-tag" id="tag-hana-1">PRIMARY</span>
-                                    </div>
-                                    <div class="node-sub" id="sub-hana-1">SLES 15 · SAP HANA Active</div>
-                                </button>
-
-                                <button class="topo-node" id="tn-hana-2" onclick="inspectTopoNode('hana-sles-02')">
-                                    <div class="node-head">
-                                        <span class="node-title">hana-sles-02</span>
-                                        <span class="node-tag standby" id="tag-hana-2">SECONDARY</span>
-                                    </div>
-                                    <div class="node-sub" id="sub-hana-2">SLES 15 · HSR Sync Ready</div>
-                                </button>
-
-                                <button class="topo-node" id="tn-pacemaker" onclick="inspectTopoNode('pacemaker')">
-                                    <div class="node-head">
-                                        <span class="node-title">Pacemaker Quorum</span>
-                                        <span class="node-tag" id="tag-pacemaker">ONLINE</span>
-                                    </div>
-                                    <div class="node-sub">Corosync + SBD Fencing</div>
-                                </button>
-
-                                <button class="topo-node" id="tn-storage" onclick="inspectTopoNode('storage')">
-                                    <div class="node-head">
-                                        <span class="node-title">LVM / NFS Storage</span>
-                                        <span class="node-tag" id="tag-storage">MOUNTED</span>
-                                    </div>
-                                    <div class="node-sub">NFS / SAMBA / CIFS Disks</div>
-                                </button>
-
-                                <button class="topo-node full" id="tn-monitor" onclick="inspectTopoNode('monitor')">
-                                    <div class="node-head">
-                                        <span class="node-title">Grafana &amp; Azure Monitor</span>
-                                        <span class="node-tag">STREAMING</span>
-                                    </div>
-                                    <div class="node-sub">Prometheus · Custom Dashboards · DT Chat Alerts</div>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="scenario-bar">
-                            <button class="scenario-btn danger" id="sc-failover" onclick="runFailoverScenario()">⚡ Simulate P1 Failover</button>
-                            <button class="scenario-btn" id="sc-patch" onclick="runPatchScenario()">⟳ Rolling SLES Patch</button>
-                            <button class="scenario-btn" id="sc-backup" onclick="runBackupScenario()">💾 Run HANA Backup</button>
-                            <button class="scenario-btn" id="sc-reset" onclick="resetClusterHealthy()">↺ Reset Healthy</button>
-                        </div>
-
-                        <div class="inspector-card" id="topo-inspector"></div>
-
-                        <div class="ops-console" id="ops-console" aria-live="polite">
-                            <div><span style="color:#10b981;">[INIT]</span> Pacemaker HA cluster online. 2/2 SLES nodes synced.</div>
-                            <div><span style="color:#06b6d4;">[MON]</span> Grafana, Prometheus &amp; Azure Monitor connected.</div>
-                        </div>
+                        <span class="period-badge">2021 – Present</span>
                     </div>
 
-                    <!-- Right Bento: Interactive P1–P4 Incident Playbook Simulator -->
-                    <div class="spotlight-card ops-card reveal">
-                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-                            <div>
-                                <div class="mono" style="font-size:0.7rem;color:var(--emerald);font-weight:700;">ITSM PLAYBOOK ENGINE</div>
-                                <h3 class="display" style="font-size:1.15rem;font-weight:700;">P1–P4 Incident Remediation</h3>
-                            </div>
-                            <span class="mono" style="font-size:0.75rem;color:var(--text-secondary);">
-                                Resolved: <strong id="pb-resolved-count" style="color:var(--emerald);">0 / 4</strong>
-                            </span>
-                        </div>
+                    <div class="tab-bar" role="tablist" aria-label="Experience views">
+                        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-exp-tab="core">Core Experience (8)</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-exp-tab="daily">Daily Responsibilities (11)</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-exp-tab="all">View All</button>
+                    </div>
 
-                        <div class="segmented-tabs" id="pb-tabs">
-                            <button class="seg-tab active" onclick="selectPlaybook(0)">P1 · HA</button>
-                            <button class="seg-tab" onclick="selectPlaybook(1)">P2 · NFS</button>
-                            <button class="seg-tab" onclick="selectPlaybook(2)">P3 · Patch</button>
-                            <button class="seg-tab" onclick="selectPlaybook(3)">P4 · GxP</button>
-                        </div>
+                    <div id="experience-content" role="tabpanel"></div>
 
-                        <div id="pb-content" style="display:flex;flex-direction:column;gap:0.9rem;flex:1;"></div>
+                    <div class="tech-chips" aria-label="Technologies used">
+                        <span class="chip">SAP HEC</span>
+                        <span class="chip">SLES</span>
+                        <span class="chip">Grafana</span>
+                        <span class="chip">Prometheus</span>
+                        <span class="chip">Azure Monitor</span>
+                        <span class="chip">GxP</span>
+                        <span class="chip">RCA</span>
+                        <span class="chip">LVM / NFS / SAMBA</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- =================================================================
-             4. DYNAMIC FILTERABLE SKILLS MATRIX (EXACT 11 SKILLS)
+             5. SKILLS SECTION
         ================================================================== -->
-        <section id="skills">
+        <section id="skills" class="section-alt">
             <div class="container">
-                <div class="section-head reveal">
-                    <div>
-                        <div class="kicker">Core Competencies</div>
-                        <h2 class="section-title">Technical Skills Matrix</h2>
-                        <p class="section-sub">
-                            Filter by domain or click any skill card to highlight and jump to the matching TCS experience bullets below.
-                        </p>
-                    </div>
+                <div class="section-header reveal">
+                    <span class="section-kicker">Capabilities</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                    <p class="section-subtitle">Filter by category to explore my core SAP, Linux, cloud, monitoring, and operational competencies.</p>
                 </div>
 
-                <div class="filter-bar no-print reveal" id="skill-filters"></div>
+                <div class="filter-bar reveal" id="skill-filters" role="group" aria-label="Filter skills by category"></div>
                 <div class="skills-grid reveal" id="skills-grid"></div>
             </div>
         </section>
 
         <!-- =================================================================
-             5. INTERACTIVE EXPERIENCE & RESPONSIBILITIES EXPLORER (TCS)
+             6. CERTIFICATIONS SECTION
         ================================================================== -->
-        <section id="experience">
+        <section id="certifications">
             <div class="container">
-                <div class="section-head reveal">
-                    <div>
-                        <div class="kicker">Work Experience</div>
-                        <h2 class="section-title">Tata Consultancy Services Limited</h2>
-                    </div>
-                </div>
-
-                <div class="spotlight-card exp-shell reveal">
-                    <div class="exp-header">
-                        <div>
-                            <h3 class="display" style="font-size:1.35rem;font-weight:700;">System Administrator</h3>
-                            <p style="color:var(--cyan);font-weight:600;font-size:0.95rem;">Tata Consultancy Services Limited, Bengaluru</p>
-                        </div>
-                        <span class="status-pill">2021 – Present · 4 Years</span>
-                    </div>
-
-                    <div class="exp-controls no-print">
-                        <div class="exp-switcher">
-                            <button class="exp-switch-btn active" id="btn-exp-impact" onclick="switchExpView('impact')">Key Impact &amp; Architecture (9)</button>
-                            <button class="exp-switch-btn" id="btn-exp-ops" onclick="switchExpView('ops')">Linux &amp; Daily Ops (8)</button>
-                        </div>
-
-                        <div class="filter-bar" style="margin-bottom:0;" id="exp-keyword-bar">
-                            <button class="filter-pill active" data-kw="all">All</button>
-                            <button class="filter-pill" data-kw="sap">SAP &amp; HANA</button>
-                            <button class="filter-pill" data-kw="linux">Linux &amp; Storage</button>
-                            <button class="filter-pill" data-kw="ha">HA &amp; Cloud</button>
-                            <button class="filter-pill" data-kw="mon">Monitoring &amp; GxP</button>
-                            <button class="filter-pill" data-kw="lead">Leadership &amp; SLA</button>
-                        </div>
-                    </div>
-
-                    <ul class="exp-grid" id="exp-list"></ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             6. 3D-FLIP CERTIFICATIONS & EDUCATION SHOWCASE
-        ================================================================== -->
-        <section id="credentials">
-            <div class="container">
-                <div class="section-head reveal">
-                    <div>
-                        <div class="kicker">Verified Credentials &amp; Academics</div>
-                        <h2 class="section-title">Certifications &amp; Education</h2>
-                        <p class="section-sub">Click any certification card to flip in 3D and view how it maps directly to SAP HEC and cloud operations.</p>
-                    </div>
+                <div class="section-header reveal">
+                    <span class="section-kicker">Credentials</span>
+                    <h2 class="section-title">Certifications</h2>
+                    <p class="section-subtitle">Industry-recognized cloud certifications across Microsoft Azure and Google Cloud Platform.</p>
                 </div>
 
                 <div class="certs-grid reveal">
                     <!-- AZ-104 -->
-                    <div class="flip-scene tilt-card" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Flip AZ-104 Card">
-                        <div class="flip-card">
-                            <div class="flip-face">
-                                <div style="display:flex;justify-content:space-between;align-items:center;">
-                                    <span class="cert-badge">AZ-104</span>
-                                    <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">Flip ↻</span>
-                                </div>
-                                <div>
-                                    <h3 class="display" style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem;">Microsoft Certified: Azure Administrator Associate</h3>
-                                    <p style="font-size:0.82rem;color:var(--text-secondary);">Microsoft Azure Infrastructure</p>
-                                </div>
-                                <div class="mono" style="font-size:0.7rem;color:var(--cyan);">Azure VMs · Storage · Azure Monitor · Hyperscaler Ops</div>
-                            </div>
-                            <div class="flip-face flip-back">
-                                <span class="cert-badge">OPERATIONAL MAPPING</span>
-                                <p style="font-size:0.84rem;color:var(--text-secondary);">
-                                    Directly applied when collaborating with Azure support and hyperscaler teams for SAP HEC infrastructure changes, Azure Monitor dashboards, and Linux VM storage operations.
-                                </p>
-                                <span class="mono" style="font-size:0.72rem;color:var(--emerald);">✔ Verified Associate Admin</span>
-                            </div>
+                    <article class="cert-card">
+                        <div class="cert-stripe" aria-hidden="true"></div>
+                        <div class="cert-top">
+                            <span class="cert-code">AZ-104</span>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="8" r="6"></circle>
+                                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                            </svg>
                         </div>
-                    </div>
+                        <div>
+                            <h3 class="cert-title">Microsoft Certified: Azure Administrator Associate</h3>
+                            <p class="cert-issuer">Microsoft</p>
+                        </div>
+                        <p class="cert-summary">Validates practical expertise in implementing, managing, and monitoring Microsoft Azure cloud infrastructure, storage, and virtual networks.</p>
+                    </article>
 
                     <!-- AZ-900 -->
-                    <div class="flip-scene tilt-card" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Flip AZ-900 Card">
-                        <div class="flip-card">
-                            <div class="flip-face">
-                                <div style="display:flex;justify-content:space-between;align-items:center;">
-                                    <span class="cert-badge">AZ-900</span>
-                                    <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">Flip ↻</span>
-                                </div>
-                                <div>
-                                    <h3 class="display" style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem;">Microsoft Certified: Azure Fundamentals</h3>
-                                    <p style="font-size:0.82rem;color:var(--text-secondary);">Microsoft Cloud Architecture</p>
-                                </div>
-                                <div class="mono" style="font-size:0.7rem;color:var(--cyan);">Cloud Governance · Compliance · SLA · Security</div>
-                            </div>
-                            <div class="flip-face flip-back">
-                                <span class="cert-badge">OPERATIONAL MAPPING</span>
-                                <p style="font-size:0.84rem;color:var(--text-secondary);">
-                                    Underpins cloud governance, GxP audit compliance checks, and enterprise SLA management across cloud-hosted SAP HANA Enterprise Cloud environments.
-                                </p>
-                                <span class="mono" style="font-size:0.72rem;color:var(--emerald);">✔ Verified Cloud Fundamentals</span>
-                            </div>
+                    <article class="cert-card">
+                        <div class="cert-stripe" aria-hidden="true"></div>
+                        <div class="cert-top">
+                            <span class="cert-code">AZ-900</span>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="8" r="6"></circle>
+                                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                            </svg>
                         </div>
-                    </div>
+                        <div>
+                            <h3 class="cert-title">Microsoft Certified: Azure Fundamentals</h3>
+                            <p class="cert-issuer">Microsoft</p>
+                        </div>
+                        <p class="cert-summary">Demonstrates foundational knowledge of cloud concepts, core Azure services, security, privacy, compliance, and governance.</p>
+                    </article>
 
                     <!-- GCP ACE -->
-                    <div class="flip-scene tilt-card" onclick="this.classList.toggle('flipped')" tabindex="0" role="button" aria-label="Flip GCP ACE Card">
-                        <div class="flip-card">
-                            <div class="flip-face">
-                                <div style="display:flex;justify-content:space-between;align-items:center;">
-                                    <span class="cert-badge" style="background:var(--glow-emerald);color:var(--emerald);">GCP ACE</span>
-                                    <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">Flip ↻</span>
-                                </div>
-                                <div>
-                                    <h3 class="display" style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem;">Google Cloud Certified Associate Cloud Engineer</h3>
-                                    <p style="font-size:0.82rem;color:var(--text-secondary);">Google Cloud Platform</p>
-                                </div>
-                                <div class="mono" style="font-size:0.7rem;color:var(--emerald);">Compute Engine · IAM · Cloud Ops · Multi-Cloud</div>
-                            </div>
-                            <div class="flip-face flip-back">
-                                <span class="cert-badge" style="background:var(--glow-emerald);color:var(--emerald);">OPERATIONAL MAPPING</span>
-                                <p style="font-size:0.84rem;color:var(--text-secondary);">
-                                    Strengthens multi-cloud fluency across Azure and GCP fundamentals, supporting Linux server deployment, monitoring, and cross-hyperscaler troubleshooting.
-                                </p>
-                                <span class="mono" style="font-size:0.72rem;color:var(--emerald);">✔ Verified Cloud Engineer</span>
-                            </div>
+                    <article class="cert-card">
+                        <div class="cert-stripe gcp" aria-hidden="true"></div>
+                        <div class="cert-top">
+                            <span class="cert-code gcp">GCP ACE</span>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="8" r="6"></circle>
+                                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                            </svg>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Education Card -->
-                <div class="spotlight-card edu-bento reveal">
-                    <div>
-                        <div class="kicker" style="margin-bottom:0.2rem;">Education</div>
-                        <h3 class="display" style="font-size:1.2rem;font-weight:700;">B.Tech Mechanical Engineering</h3>
-                        <p style="color:var(--text-secondary);font-size:0.94rem;">Brindavan Institute of Technology and Science, Kurnool</p>
-                    </div>
-                    <span class="nav-btn mono" style="cursor:default;">2017 – 2020</span>
+                        <div>
+                            <h3 class="cert-title">Google Cloud Certified Associate Cloud Engineer</h3>
+                            <p class="cert-issuer">Google Cloud</p>
+                        </div>
+                        <p class="cert-summary">Confirms ability to deploy applications, monitor operations, and manage enterprise cloud solutions on Google Cloud Platform.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- =================================================================
-             7. INTERACTIVE CONTACT HUB
+             7. EDUCATION SECTION
+        ================================================================== -->
+        <section id="education" class="section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Academics</span>
+                    <h2 class="section-title">Education</h2>
+                </div>
+
+                <div class="timeline-card reveal">
+                    <div class="edu-left">
+                        <div class="edu-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="edu-degree">B.Tech Mechanical Engineering</h3>
+                            <p class="edu-school">Brindavan Institute of Technology and Science, Kurnool</p>
+                        </div>
+                    </div>
+                    <span class="period-badge">2017 – 2020</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             8. CONTACT SECTION
         ================================================================== -->
         <section id="contact">
             <div class="container">
-                <div class="section-head reveal">
-                    <div>
-                        <div class="kicker">Get In Touch</div>
-                        <h2 class="section-title">Contact Hub</h2>
-                        <p class="section-sub">
-                            Open to SAP HEC System Administration, SUSE Linux Engineering, and Cloud Operations opportunities.
-                        </p>
-                    </div>
+                <div class="section-header reveal">
+                    <span class="section-kicker">Get In Touch</span>
+                    <h2 class="section-title">Contact</h2>
+                    <p class="section-subtitle">Feel free to reach out for System Administrator roles, SAP HEC &amp; Linux opportunities, or professional inquiries.</p>
                 </div>
 
                 <div class="contact-grid reveal">
-                    <div class="contact-stack">
-                        <div class="spotlight-card contact-tile">
+                    <div class="contact-cards">
+                        <div class="contact-card">
                             <div>
-                                <div class="mono" style="font-size:0.7rem;color:var(--text-muted);">PHONE</div>
-                                <a href="tel:+919014270009" class="display" style="font-weight:700;font-size:1.05rem;">+91 9014270009</a>
+                                <div class="contact-label">Email</div>
+                                <a href="mailto:gowrimallesh77@gmail.com" class="contact-value">gowrimallesh77@gmail.com</a>
                             </div>
-                            <button class="nav-btn no-print" onclick="copyText('+91 9014270009', 'Phone number copied!')">Copy</button>
+                            <div class="contact-actions">
+                                <button type="button" class="btn-outline-sm" onclick="copyToClipboard('gowrimallesh77@gmail.com', 'Email copied to clipboard!')">Copy</button>
+                                <a href="mailto:gowrimallesh77@gmail.com" class="btn-outline-sm">Email</a>
+                            </div>
                         </div>
 
-                        <div class="spotlight-card contact-tile">
-                            <div style="min-width:0;">
-                                <div class="mono" style="font-size:0.7rem;color:var(--text-muted);">EMAIL</div>
-                                <a href="mailto:gowrimallesh77@gmail.com" class="display" style="font-weight:700;font-size:0.98rem;word-break:break-all;">gowrimallesh77@gmail.com</a>
-                            </div>
-                            <button class="nav-btn no-print" onclick="copyText('gowrimallesh77@gmail.com', 'Email address copied!')">Copy</button>
-                        </div>
-
-                        <div class="spotlight-card contact-tile">
+                        <div class="contact-card">
                             <div>
-                                <div class="mono" style="font-size:0.7rem;color:var(--text-muted);">LOCATION</div>
-                                <div class="display" style="font-weight:700;font-size:1.05rem;">Bengaluru, India</div>
+                                <div class="contact-label">Phone</div>
+                                <a href="tel:+919014270009" class="contact-value">+91 9014270009</a>
                             </div>
-                            <span class="status-pill">IST (UTC+5:30)</span>
+                            <div class="contact-actions">
+                                <button type="button" class="btn-outline-sm" onclick="copyToClipboard('+91 9014270009', 'Phone number copied!')">Copy</button>
+                                <a href="tel:+919014270009" class="btn-outline-sm">Call</a>
+                            </div>
                         </div>
 
-                        <button class="btn-primary no-print" style="width:100%;" onclick="window.print()">Print / Save PDF Resume</button>
+                        <div class="contact-card">
+                            <div>
+                                <div class="contact-label">Location</div>
+                                <div class="contact-value">Bengaluru, India</div>
+                            </div>
+                        </div>
                     </div>
 
-                    <form id="contact-form" class="spotlight-card contact-form no-print" novalidate>
-                        <h3 class="display" style="font-size:1.15rem;font-weight:700;">Send a Direct Message</h3>
-                        <div class="form-grid">
-                            <div class="float-field">
-                                <input type="text" id="cf-name" placeholder=" " required>
-                                <label for="cf-name">Your Name *</label>
+                    <form id="contact-form" class="form-card" novalidate>
+                        <div id="form-success" class="form-success" role="status">
+                            Thank you! Your email client has been opened with your pre-filled message. You can also use "Copy Message" below if needed.
+                        </div>
+                        <div id="form-error" class="form-error" role="alert"></div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cf-name">Name *</label>
+                                <input type="text" id="cf-name" placeholder="Your full name" required>
                             </div>
-                            <div class="float-field">
-                                <input type="email" id="cf-email" placeholder=" " required>
-                                <label for="cf-email">Email Address *</label>
+                            <div class="form-group">
+                                <label for="cf-email">Email *</label>
+                                <input type="email" id="cf-email" placeholder="you@example.com" required>
                             </div>
                         </div>
-                        <div class="float-field">
-                            <input type="text" id="cf-subject" placeholder=" " required>
+
+                        <div class="form-group">
                             <label for="cf-subject">Subject *</label>
+                            <input type="text" id="cf-subject" placeholder="Opportunity or inquiry" required>
                         </div>
-                        <div class="float-field">
-                            <textarea id="cf-message" rows="4" placeholder=" " required></textarea>
+
+                        <div class="form-group">
                             <label for="cf-message">Message *</label>
+                            <textarea id="cf-message" rows="4" placeholder="Write your message here..." required></textarea>
                         </div>
-                        <div id="cf-error" style="display:none;color:var(--rose);font-size:0.8rem;font-weight:600;"></div>
-                        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
-                            <button type="submit" class="btn-primary">Send via Email Client</button>
-                            <a href="mailto:gowrimallesh77@gmail.com" class="mono" style="font-size:0.76rem;color:var(--cyan);text-decoration:underline;">Direct mailto link</a>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-primary">Send Message</button>
+                            <button type="button" id="copy-message-btn" class="btn-secondary">Copy Message</button>
                         </div>
                     </form>
                 </div>
@@ -1977,350 +1769,432 @@
         </section>
     </main>
 
-    <footer>
-        <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
-            <span class="mono">© <span id="year"></span> Ulligaddala Gowri Mallesh · SAP HEC &amp; SLES System Administrator</span>
-            <span class="mono">Press <span class="kbd">⌘K</span> for Command Palette · <span class="kbd">&gt;_</span> for SLES Shell</span>
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 Ulligaddala Gowri Mallesh</span>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
         </div>
     </footer>
 
-    <!-- Floating SLES Terminal Trigger -->
-    <button class="fab-terminal no-print" onclick="toggleTerminalDrawer()" title="Open SLES Terminal Drawer" aria-label="Open SLES Terminal">&gt;_</button>
+    <!-- Back to Top Button -->
+    <button type="button" id="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
 
-    <!-- Slide-Over SLES Terminal Drawer -->
-    <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleTerminalDrawer()"></div>
-    <aside id="terminal-drawer" class="terminal-drawer" aria-label="Interactive SLES Terminal">
-        <div class="term-head">
-            <div style="display:flex;align-items:center;gap:0.5rem;">
-                <span style="width:10px;height:10px;border-radius:50%;background:#f43f5e;"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#f59e0b;"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#10b981;"></span>
-                <span style="margin-left:0.4rem;color:#94a3b8;">gowri@sap-hec-sles:~#</span>
-            </div>
-            <button onclick="toggleTerminalDrawer()" style="color:#94a3b8;font-weight:700;padding:0.2rem 0.45rem;">✕</button>
-        </div>
-
-        <div class="term-chips">
-            <button class="term-chip" onclick="runTerm('help')">help</button>
-            <button class="term-chip" onclick="runTerm('neofetch')">neofetch</button>
-            <button class="term-chip" onclick="runTerm('crm_mon')">crm_mon</button>
-            <button class="term-chip" onclick="runTerm('failover')">failover</button>
-            <button class="term-chip" onclick="runTerm('whoami')">whoami</button>
-            <button class="term-chip" onclick="runTerm('skills')">skills</button>
-            <button class="term-chip" onclick="runTerm('experience')">experience</button>
-            <button class="term-chip" onclick="runTerm('certs')">certs</button>
-            <button class="term-chip" onclick="runTerm('education')">education</button>
-            <button class="term-chip" onclick="runTerm('contact')">contact</button>
-            <button class="term-chip" onclick="runTerm('theme')">theme</button>
-            <button class="term-chip" style="color:#fb7185;" onclick="runTerm('clear')">clear</button>
-        </div>
-
-        <div class="term-body" id="term-body" onclick="document.getElementById('term-input').focus()">
-            <div style="color:#94a3b8;">
-                <span style="color:#10b981;font-weight:700;">SUSE Linux Enterprise Server — SAP HEC Operations Shell</span><br>
-                Type <span style="color:#38bdf8;">help</span> or <span style="color:#38bdf8;">crm_mon</span>. Press <span style="color:#38bdf8;">Tab</span> to autocomplete.
-            </div>
-        </div>
-
-        <div class="term-input-bar">
-            <span style="color:#10b981;font-weight:700;">gowri@sap-hec-sles:~#</span>
-            <input type="text" id="term-input" autocomplete="off" spellcheck="false" placeholder="Type command...">
-        </div>
-    </aside>
-
-    <!-- Cmd+K Command Palette Modal -->
-    <div id="cmd-overlay" class="cmd-overlay" onclick="if(event.target===this) closeCmdPalette()">
-        <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Command Palette">
-            <div class="cmd-top">
-                <span class="mono" style="color:var(--cyan);font-weight:700;">&gt;_</span>
-                <input type="text" id="cmd-input" placeholder="Jump to section, run cluster action, or copy contact..." autocomplete="off">
-                <span class="kbd">ESC</span>
-            </div>
-            <div class="cmd-results" id="cmd-results"></div>
-        </div>
-    </div>
-
-    <!-- Toast Stack -->
-    <div id="toast-stack"></div>
+    <!-- Toast Notifications -->
+    <div id="toast-container" aria-live="polite"></div>
 
     <script>
-        /* =====================================================================
-           1. STRICT RESUME DATA
-        ===================================================================== */
-        const skillsData = [
-            { id: 'sap-hec', name: 'SAP HEC Infrastructure & Operations', cat: 'SAP & Linux', kw: 'sap', desc: 'Daily SAP server operations & stability in HANA Enterprise Cloud environments.' },
-            { id: 'sles', name: 'Linux SUSE Server Administration', cat: 'SAP & Linux', kw: 'linux', desc: 'SLES installation, configuration, patching, handover & OS-level tuning.' },
-            { id: 'hana-backup', name: 'HANA DB Backup', cat: 'SAP & Linux', kw: 'sap', desc: 'Scheduled SAP HANA database backup operations and OS-level troubleshooting.' },
-            { id: 'pacemaker', name: 'Pacemaker Cluster', cat: 'Cloud & HA', kw: 'ha', desc: 'Configuring and maintaining Pacemaker clusters for high availability.' },
-            { id: 'cloud', name: 'Azure & GCP Cloud Fundamentals', cat: 'Cloud & HA', kw: 'ha', desc: 'Collaborating with Azure support & hyperscaler teams; AZ-104, AZ-900 & GCP ACE.' },
-            { id: 'sys-mon', name: 'System & Performance Monitoring', cat: 'Monitoring & Storage', kw: 'mon', desc: 'Proactive system health monitoring and performance tuning to prevent issues.' },
-            { id: 'grafana', name: 'Grafana, Prometheus, and DT Chat Monitoring', cat: 'Monitoring & Storage', kw: 'mon', desc: 'Observability with Grafana, Prometheus, Azure Monitor, custom dashboards & DT Chat.' },
-            { id: 'cifs-nfs', name: 'CIFS / NFS Mount & Ownership Issues', cat: 'Monitoring & Storage', kw: 'linux', desc: 'Linux LVM, NFS/SAMBA configurations, disk management & mount troubleshooting.' },
-            { id: 'itsm', name: 'Incident / Problem / Change Management', cat: 'ITSM & Leadership', kw: 'lead', desc: 'Handling P1–P4 tickets, outages, and maintaining strict SLA compliance.' },
-            { id: 'rca', name: 'Root Cause Analysis & Troubleshooting', cat: 'ITSM & Leadership', kw: 'mon', desc: 'Facilitating RCA and proactive monitoring to reduce recurring incidents.' },
-            { id: 'leadership', name: 'Team Leadership and Knowledge Transfer', cat: 'ITSM & Leadership', kw: 'lead', desc: 'Leading shift operations, task delegation, automation training & KT to new employees.' }
-        ];
+        (function () {
+            'use strict';
 
-        const expImpactData = [
-            { text: 'Managing SAP servers in HANA Enterprise Cloud environment running on SUSE Linux Enterprise Server (SLES).', kws: ['sap', 'linux'], skills: ['sap-hec', 'sles'] },
-            { text: 'Handling system incidents, backup operations, and OS-level troubleshooting for HANA systems.', kws: ['sap', 'linux', 'lead'], skills: ['sap-hec', 'sles', 'hana-backup', 'itsm', 'rca'] },
-            { text: 'Configuring and maintaining Pacemaker clusters for high availability.', kws: ['ha', 'linux'], skills: ['pacemaker', 'sles'] },
-            { text: 'Coordinating with customers, TSMs, and CDMs for issue resolution and system maintenance.', kws: ['lead'], skills: ['itsm', 'leadership'] },
-            { text: 'Monitoring system health and performance using Grafana, Azure Monitor, and custom dashboards.', kws: ['mon', 'ha'], skills: ['sys-mon', 'grafana', 'cloud'] },
-            { text: 'Ensuring compliance with GxP audit standards, updating documentation, and conducting monthly compliance checks.', kws: ['mon', 'sap'], skills: ['sap-hec', 'itsm'] },
-            { text: 'Leading a technical team for shift operations, task delegation, and training on incident handling and automation scripts.', kws: ['lead'], skills: ['leadership', 'itsm'] },
-            { text: 'Facilitating root cause analysis (RCA) and maintaining proactive monitoring to reduce recurring issues.', kws: ['mon', 'lead'], skills: ['rca', 'sys-mon', 'grafana'] },
-            { text: 'Collaborating with Azure support and hyperscaler teams for infrastructure changes and improvements.', kws: ['ha', 'sap'], skills: ['cloud', 'sap-hec'] }
-        ];
+            /* -----------------------------------------------------------------
+               VERIFIED RESUME DATA
+            ----------------------------------------------------------------- */
+            const coreExperience = [
+                'Managing SAP servers in HANA Enterprise Cloud environment running on SUSE Linux Enterprise Server (SLES).',
+                'Handling system incidents, backup operations, and OS-level troubleshooting for HANA systems.',
+                'Coordinating with customers, TSMs, and CDMs for issue resolution and system maintenance.',
+                'Monitoring system health and performance using Grafana, Azure Monitor, and custom dashboards.',
+                'Ensuring compliance with GxP audit standards, updating documentation, and conducting monthly compliance checks.',
+                'Leading a technical team for shift operations, task delegation, and training on incident handling and automation scripts.',
+                'Facilitating root cause analysis (RCA) and maintaining proactive monitoring to reduce recurring issues.',
+                'Collaborating with Azure support and hyperscaler teams for infrastructure changes and improvements.'
+            ];
 
-        const expOpsData = [
-            { text: 'Performing Linux server patching, installing and updating software packages.', kws: ['linux'], skills: ['sles'] },
-            { text: 'Understanding requestor requirements and providing tailored solutions.', kws: ['lead'], skills: ['itsm', 'leadership'] },
-            { text: 'Maintaining SLA compliance on alerts and handling P1, P2, P3, and P4 tickets.', kws: ['lead', 'mon'], skills: ['itsm', 'grafana', 'sys-mon'] },
-            { text: 'Handling outages carefully by following up with corresponding teams and coordinating resolution.', kws: ['lead', 'ha'], skills: ['itsm', 'rca', 'leadership'] },
-            { text: 'Managing all client accounts accurately without human errors and creating tickets within SLA.', kws: ['lead'], skills: ['itsm'] },
-            { text: 'Installing, configuring, and maintaining Linux servers and handover servers based on client requirements.', kws: ['linux', 'sap'], skills: ['sles', 'sap-hec'] },
-            { text: 'Linux LVM, NFS/SAMBA configurations, and disk management.', kws: ['linux'], skills: ['cifs-nfs', 'sles'] },
-            { text: 'Providing Knowledge Transfer (KT) to new employees.', kws: ['lead'], skills: ['leadership'] }
-        ];
+            const dailyResponsibilities = [
+                'Performing patching on Linux servers.',
+                'Understanding requestor requirements and providing tailored solutions.',
+                'Maintaining SLAs on alerts.',
+                'Providing knowledge transfer (KT) to new employees.',
+                'Handling outages carefully by following up with corresponding teams and ensuring smooth handover.',
+                'Handling P1, P2, P3, and P4 tickets.',
+                'Handling all accounts accurately without human errors and creating tickets within SLA.',
+                'Maintaining the Linux handover server based on client requirements.',
+                'Installation and configuration of Linux servers.',
+                'Linux LVM, NFS/SAMBA configurations, and disk management.',
+                'Installing and updating software packages.'
+            ];
 
-        const marqueeItems = [
-            { label: 'SAP HEC', skillId: 'sap-hec' },
-            { label: 'SLES Linux', skillId: 'sles' },
-            { label: 'Pacemaker HA', skillId: 'pacemaker' },
-            { label: 'Microsoft Azure', skillId: 'cloud' },
-            { label: 'Google Cloud', skillId: 'cloud' },
-            { label: 'Grafana', skillId: 'grafana' },
-            { label: 'Prometheus', skillId: 'grafana' },
-            { label: 'Azure Monitor', skillId: 'grafana' },
-            { label: 'HANA DB Backup', skillId: 'hana-backup' },
-            { label: 'LVM / NFS / CIFS', skillId: 'cifs-nfs' },
-            { label: 'GxP Audit', skillId: 'sap-hec' },
-            { label: 'RCA & ITSM', skillId: 'rca' }
-        ];
-
-        /* =====================================================================
-           2. THEME, TOASTS, CLIPBOARD & NAVIGATION
-        ===================================================================== */
-        function toggleTheme() {
-            const html = document.documentElement;
-            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            document.getElementById('theme-btn').textContent = next === 'dark' ? '☀' : '☾';
-            showToast(`Switched to ${next === 'dark' ? 'Obsidian Dark' : 'Executive Light'} theme`);
-        }
-
-        function toggleMobileNav() {
-            document.getElementById('mobile-nav-panel').classList.toggle('open');
-        }
-
-        function showToast(msg) {
-            const stack = document.getElementById('toast-stack');
-            const el = document.createElement('div');
-            el.className = 'toast';
-            el.innerHTML = `<span style="color:#10b981;">✔</span><span>${msg}</span>`;
-            stack.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(8px)';
-                el.style.transition = 'all 0.25s ease';
-                setTimeout(() => el.remove(), 260);
-            }, 2700);
-        }
-
-        function copyText(text, msg) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                showToast(msg || 'Copied to clipboard');
-            } catch (e) {
-                showToast('Clipboard copy unavailable');
-            }
-        }
-
-        /* =====================================================================
-           3. TYPING EFFECT, SCROLL PROGRESS, REVEAL & COUNT-UP
-        ===================================================================== */
-        const roles = [
-            'SAP HEC System Administrator',
-            'SUSE Linux & Pacemaker HA Engineer',
-            'Azure & GCP Certified Cloud Specialist',
-            'Shift Lead & Incident Operations'
-        ];
-        let roleIdx = 0, charIdx = 0, deleting = false;
-
-        function tickTyping() {
-            const target = document.getElementById('typing-text');
-            const current = roles[roleIdx];
-            if (!deleting) {
-                target.textContent = current.slice(0, ++charIdx);
-                if (charIdx === current.length) {
-                    deleting = true;
-                    setTimeout(tickTyping, 1900);
-                    return;
+            const skills = [
+                {
+                    name: 'SAP HEC Infrastructure & Operations',
+                    category: 'SAP & Linux',
+                    desc: 'Daily SAP server operations and system stability in HANA Enterprise Cloud environments.',
+                    icon: 'server'
+                },
+                {
+                    name: 'Linux SUSE Server Administration',
+                    category: 'SAP & Linux',
+                    desc: 'SLES installation, configuration, patching, package updates, and handover server maintenance.',
+                    icon: 'layers'
+                },
+                {
+                    name: 'CIFS / NFS Mount & Ownership Issues',
+                    category: 'SAP & Linux',
+                    desc: 'Linux LVM, NFS/SAMBA configuration, disk management, and file share troubleshooting.',
+                    icon: 'folder'
+                },
+                {
+                    name: 'HANA DB Backup',
+                    category: 'Cloud & Backup',
+                    desc: 'Managing routine SAP HANA database backup operations and OS-level support.',
+                    icon: 'database'
+                },
+                {
+                    name: 'Azure & GCP Cloud Fundamentals',
+                    category: 'Cloud & Backup',
+                    desc: 'Collaborating with Azure support and hyperscaler teams; backed by AZ-104, AZ-900, and GCP ACE.',
+                    icon: 'cloud'
+                },
+                {
+                    name: 'System & Performance Monitoring',
+                    category: 'Monitoring',
+                    desc: 'Proactive system health monitoring and performance tuning to maintain stability.',
+                    icon: 'activity'
+                },
+                {
+                    name: 'Grafana, Prometheus, and DT Chat Monitoring',
+                    category: 'Monitoring',
+                    desc: 'Tracking alerts and metrics using Grafana, Prometheus, Azure Monitor, and custom dashboards.',
+                    icon: 'chart'
+                },
+                {
+                    name: 'Incident / Problem / Change Management',
+                    category: 'Operations & Leadership',
+                    desc: 'Handling P1, P2, P3, and P4 tickets, outages, and maintaining strict SLA compliance.',
+                    icon: 'shield'
+                },
+                {
+                    name: 'Root Cause Analysis & Troubleshooting',
+                    category: 'Operations & Leadership',
+                    desc: 'Facilitating RCA and OS-level troubleshooting to reduce recurring incidents.',
+                    icon: 'search'
+                },
+                {
+                    name: 'Team Leadership and Knowledge Transfer',
+                    category: 'Operations & Leadership',
+                    desc: 'Shift operations leadership, task delegation, automation training, and KT to new employees.',
+                    icon: 'users'
                 }
-                setTimeout(tickTyping, 55);
-            } else {
-                target.textContent = current.slice(0, --charIdx);
-                if (charIdx === 0) {
-                    deleting = false;
-                    roleIdx = (roleIdx + 1) % roles.length;
-                    setTimeout(tickTyping, 350);
-                    return;
-                }
-                setTimeout(tickTyping, 30);
-            }
-        }
+            ];
 
-        function initScrollChoreography() {
-            const bar = document.getElementById('scroll-progress');
-            const navLinks = document.querySelectorAll('.nav-links .nav-link');
-            const sections = ['overview', 'live-ops', 'skills', 'experience', 'credentials', 'contact']
-                .map(id => document.getElementById(id)).filter(Boolean);
-
-            window.addEventListener('scroll', () => {
-                const h = document.documentElement;
-                const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-                bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
-
-                let currentId = 'overview';
-                for (const sec of sections) {
-                    if (window.scrollY >= sec.offsetTop - 160) currentId = sec.id;
-                }
-                navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-section') === currentId));
-            }, { passive: true });
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        entry.target.querySelectorAll('.count-up').forEach(animateCountUp);
-                    }
-                });
-            }, { threshold: 0.12 });
-
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-            // Animate Hero SVG Uptime/SLA rings
-            setTimeout(() => {
-                document.getElementById('ring-sla').style.strokeDashoffset = 126 * 0.01;
-                document.getElementById('ring-gxp').style.strokeDashoffset = 0;
-            }, 350);
-        }
-
-        function animateCountUp(el) {
-            if (el.dataset.counted) return;
-            el.dataset.counted = '1';
-            const target = parseInt(el.dataset.target, 10);
-            let val = 0;
-            const step = () => {
-                val++;
-                el.textContent = val;
-                if (val < target) setTimeout(step, 140);
+            const iconPaths = {
+                server: '<rect x="2" y="3" width="20" height="7" rx="2"></rect><rect x="2" y="14" width="20" height="7" rx="2"></rect><line x1="6" y1="6.5" x2="6.01" y2="6.5"></line><line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>',
+                layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>',
+                folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>',
+                database: '<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>',
+                cloud: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>',
+                activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>',
+                chart: '<line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>',
+                shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>',
+                search: '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>',
+                users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>'
             };
-            step();
-        }
 
-        /* =====================================================================
-           4. MOUSE-TRACKING SPOTLIGHT & 3D TILT PHYSICS
-        ===================================================================== */
-        function initSpotlightAndTilt() {
-            document.addEventListener('mousemove', (e) => {
-                document.querySelectorAll('.spotlight-card').forEach(card => {
-                    const rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-                });
-            }, { passive: true });
+            const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = (e.clientX - rect.left) / rect.width - 0.5;
-                    const y = (e.clientY - rect.top) / rect.height - 0.5;
-                    card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+            /* -----------------------------------------------------------------
+               THEME TOGGLE (persisted in localStorage)
+            ----------------------------------------------------------------- */
+            const htmlEl = document.documentElement;
+            const themeBtn = document.getElementById('theme-toggle');
+            const sunSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+            const moonSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+            function applyTheme(theme) {
+                htmlEl.setAttribute('data-theme', theme);
+                themeBtn.innerHTML = theme === 'dark' ? sunSvg : moonSvg;
+                themeBtn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+                try { localStorage.setItem('gm-portfolio-theme', theme); } catch (e) {}
+            }
+
+            let savedTheme = 'light';
+            try { savedTheme = localStorage.getItem('gm-portfolio-theme') || 'light'; } catch (e) {}
+            applyTheme(savedTheme);
+
+            themeBtn.addEventListener('click', function () {
+                const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+            });
+
+            /* -----------------------------------------------------------------
+               MOBILE MENU DRAWER
+            ----------------------------------------------------------------- */
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+
+            menuToggle.addEventListener('click', function () {
+                const isOpen = mobileDrawer.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            document.querySelectorAll('[data-mobile-link]').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    mobileDrawer.classList.remove('open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
                 });
             });
-        }
 
-        /* =====================================================================
-           5. 60FPS CONSTELLATION CANVAS BACKGROUND
-        ===================================================================== */
-        function initConstellation() {
-            const canvas = document.getElementById('constellation-canvas');
-            const ctx = canvas.getContext('2d');
-            let w, h, nodes = [];
-            const mouse = { x: -999, y: -999 };
-
-            function resize() {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-                const count = Math.min(54, Math.floor((w * h) / 26000));
-                nodes = Array.from({ length: count }, () => ({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    vx: (Math.random() - 0.5) * 0.35,
-                    vy: (Math.random() - 0.5) * 0.35,
-                    r: Math.random() * 1.6 + 0.9
-                }));
+            /* -----------------------------------------------------------------
+               TOAST & CLIPBOARD
+            ----------------------------------------------------------------- */
+            function showToast(message) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.innerHTML = '<span style="color:#2dd4bf;">&#10003;</span><span>' + message + '</span>';
+                container.appendChild(toast);
+                setTimeout(function () {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(6px)';
+                    toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+                    setTimeout(function () { toast.remove(); }, 260);
+                }, 2600);
             }
 
-            window.addEventListener('resize', resize);
-            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-            resize();
-
-            function frame() {
-                ctx.clearRect(0, 0, w, h);
-                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-                const dotColor = isDark ? 'rgba(6, 182, 212, 0.45)' : 'rgba(79, 70, 229, 0.28)';
-                const lineRgb = isDark ? '99, 102, 241' : '79, 70, 229';
-
-                for (let i = 0; i < nodes.length; i++) {
-                    const n = nodes[i];
-                    n.x += n.vx; n.y += n.vy;
-                    if (n.x < 0 || n.x > w) n.vx *= -1;
-                    if (n.y < 0 || n.y > h) n.vy *= -1;
-
-                    const dxm = n.x - mouse.x, dym = n.y - mouse.y;
-                    const distM = Math.hypot(dxm, dym);
-                    if (distM < 130 && distM > 1) {
-                        n.x += (dxm / distM) * 0.4;
-                        n.y += (dym / distM) * 0.4;
+            window.copyToClipboard = function (text, successMsg) {
+                const fallbackCopy = function () {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast(successMsg || 'Copied to clipboard!');
+                    } catch (err) {
+                        showToast('Unable to copy automatically.');
                     }
+                    document.body.removeChild(ta);
+                };
 
-                    ctx.beginPath();
-                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-                    ctx.fillStyle = dotColor;
-                    ctx.fill();
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        showToast(successMsg || 'Copied to clipboard!');
+                    }).catch(fallbackCopy);
+                } else {
+                    fallbackCopy();
+                }
+            };
 
-                    for (let j = i + 1; j < nodes.length; j++) {
-                        const m = nodes[j];
-                        const dist = Math.hypot(n.x - m.x, n.y - m.y);
-                        if (dist < 135) {
-                            ctx.beginPath();
-                            ctx.moveTo(n.x, n.y);
-                            ctx.lineTo(m.x, m.y);
-                            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 135) * (isDark ? 0.16 : 0.1)})`;
-                            ctx.lineWidth = 1;
-                            ctx.stroke();
-                        }
+            /* -----------------------------------------------------------------
+               EXPERIENCE TABS
+            ----------------------------------------------------------------- */
+            const expContent = document.getElementById('experience-content');
+            const expTabs = document.querySelectorAll('[data-exp-tab]');
+
+            function buildBulletList(items) {
+                return '<ul class="bullet-list">' + items.map(function (item) {
+                    return '<li class="bullet-item"><span class="bullet-check">' + checkSvg + '</span><span>' + item + '</span></li>';
+                }).join('') + '</ul>';
+            }
+
+            function renderExperience(tab) {
+                if (tab === 'core') {
+                    expContent.innerHTML = buildBulletList(coreExperience);
+                } else if (tab === 'daily') {
+                    expContent.innerHTML = buildBulletList(dailyResponsibilities);
+                } else {
+                    expContent.innerHTML =
+                        '<h4 class="exp-group-label">Core Experience (8)</h4>' +
+                        buildBulletList(coreExperience) +
+                        '<h4 class="exp-group-label">Daily Responsibilities (11)</h4>' +
+                        buildBulletList(dailyResponsibilities);
+                }
+            }
+
+            expTabs.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    expTabs.forEach(function (b) {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-selected', 'false');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-selected', 'true');
+                    renderExperience(btn.getAttribute('data-exp-tab'));
+                });
+            });
+
+            renderExperience('core');
+
+            /* -----------------------------------------------------------------
+               SKILLS FILTERING
+            ----------------------------------------------------------------- */
+            const skillCategories = ['All', 'SAP & Linux', 'Cloud & Backup', 'Monitoring', 'Operations & Leadership'];
+            const filterContainer = document.getElementById('skill-filters');
+            const skillsGrid = document.getElementById('skills-grid');
+            let activeCategory = 'All';
+
+            function renderSkillFilters() {
+                filterContainer.innerHTML = skillCategories.map(function (cat) {
+                    const count = cat === 'All' ? skills.length : skills.filter(function (s) { return s.category === cat; }).length;
+                    const label = cat === 'All' ? 'All (' + count + ')' : cat;
+                    const cls = 'filter-pill' + (activeCategory === cat ? ' active' : '');
+                    return '<button type="button" class="' + cls + '" data-skill-cat="' + cat + '">' + label + '</button>';
+                }).join('');
+
+                filterContainer.querySelectorAll('[data-skill-cat]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        activeCategory = btn.getAttribute('data-skill-cat');
+                        renderSkillFilters();
+                        renderSkills();
+                    });
+                });
+            }
+
+            function renderSkills() {
+                const list = activeCategory === 'All' ? skills : skills.filter(function (s) { return s.category === activeCategory; });
+                skillsGrid.innerHTML = list.map(function (s) {
+                    return (
+                        '<article class="skill-card">' +
+                            '<div class="skill-card-head">' +
+                                '<span class="skill-icon" aria-hidden="true">' +
+                                    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                                        (iconPaths[s.icon] || '') +
+                                    '</svg>' +
+                                '</span>' +
+                                '<span class="skill-cat">' + s.category + '</span>' +
+                            '</div>' +
+                            '<h3 class="skill-name">' + s.name + '</h3>' +
+                            '<p class="skill-desc">' + s.desc + '</p>' +
+                        '</article>'
+                    );
+                }).join('');
+            }
+
+            renderSkillFilters();
+            renderSkills();
+
+            /* -----------------------------------------------------------------
+               SCROLL PROGRESS, SCROLL-SPY & BACK TO TOP
+            ----------------------------------------------------------------- */
+            const progressBar = document.getElementById('scroll-progress');
+            const backToTop = document.getElementById('back-to-top');
+            const navLinks = document.querySelectorAll('.nav-links .nav-link');
+            const sections = ['about', 'experience', 'skills', 'certifications', 'education', 'contact']
+                .map(function (id) { return document.getElementById(id); })
+                .filter(Boolean);
+
+            function onScroll() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+
+                backToTop.classList.toggle('visible', scrollTop > 400);
+
+                let current = '';
+                for (let i = 0; i < sections.length; i++) {
+                    if (scrollTop >= sections[i].offsetTop - 130) {
+                        current = sections[i].id;
                     }
                 }
-                requestAnimationFrame(frame);
+                navLinks.forEach(function (link) {
+                    link.classList.toggle('active', link.getAttribute('data-nav') === current);
+                });
             }
-            requestAnimationFrame(frame);
-        }
 
-        /* =====================================================================
-           6. TECH STACK MARQUEE
-        ===================================================================== */
-        function initMar
+            window.addEventListener('scroll', onScroll, { passive: true });
+            backToTop.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            onScroll();
+
+            /* -----------------------------------------------------------------
+               INTERSECTION OBSERVER REVEAL ANIMATIONS
+            ----------------------------------------------------------------- */
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.reveal').forEach(function (el) {
+                    observer.observe(el);
+                });
+            } else {
+                document.querySelectorAll('.reveal').forEach(function (el) {
+                    el.classList.add('visible');
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               CONTACT FORM VALIDATION & MAILTO
+            ----------------------------------------------------------------- */
+            const contactForm = document.getElementById('contact-form');
+            const formError = document.getElementById('form-error');
+            const formSuccess = document.getElementById('form-success');
+            const copyMsgBtn = document.getElementById('copy-message-btn');
+
+            function getFormValues() {
+                return {
+                    name: document.getElementById('cf-name').value.trim(),
+                    email: document.getElementById('cf-email').value.trim(),
+                    subject: document.getElementById('cf-subject').value.trim(),
+                    message: document.getElementById('cf-message').value.trim()
+                };
+            }
+
+            function validateForm(vals) {
+                if (!vals.name || !vals.email || !vals.subject || !vals.message) {
+                    return 'Please fill in all required fields.';
+                }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vals.email)) {
+                    return 'Please enter a valid email address.';
+                }
+                return '';
+            }
+
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const vals = getFormValues();
+                const err = validateForm(vals);
+                if (err) {
+                    formError.textContent = err;
+                    formError.style.display = 'block';
+                    formSuccess.style.display = 'none';
+                    return;
+                }
+                formError.style.display = 'none';
+                formSuccess.style.display = 'block';
+                const body = 'From: ' + vals.name + ' (' + vals.email + ')\n\n' + vals.message;
+                window.location.href = 'mailto:gowrimallesh77@gmail.com?subject=' + encodeURIComponent(vals.subject) + '&body=' + encodeURIComponent(body);
+                showToast('Opening your email client...');
+            });
+
+            copyMsgBtn.addEventListener('click', function () {
+                const vals = getFormValues();
+                const err = validateForm(vals);
+                if (err) {
+                    formError.textContent = err;
+                    formError.style.display = 'block';
+                    formSuccess.style.display = 'none';
+                    return;
+                }
+                formError.style.display = 'none';
+                const formatted = 'To: gowrimallesh77@gmail.com\nSubject: ' + vals.subject + '\nFrom: ' + vals.name + ' (' + vals.email + ')\n\n' + vals.message;
+                window.copyToClipboard(formatted, 'Message copied to clipboard!');
+            });
+        })();
+    </script>
+</body>
+</html>
+``` 
